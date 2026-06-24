@@ -1,0 +1,34 @@
+<form [formGroup]="form">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Tên sản phẩm</mat-label>
+    <input matInput formControlName="name">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Danh mục</mat-label>
+
+    <mat-select formControlName="categoryId">
+      <mat-option *ngFor="let c of categories" [value]="c.id">
+        {{ c.name }}
+      </mat-option>
+    </mat-select>
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Giá</mat-label>
+    <input matInput type="number" formControlName="price">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Tồn kho</mat-label>
+    <input matInput type="number" formControlName="quantity">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mô tả</mat-label>
+    <textarea matInput formControlName="description"></textarea>
+  </mat-form-field>
+
+</form>

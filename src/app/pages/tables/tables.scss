@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+mat-card {
+  text-align: center;
+  padding: 20px;
+}

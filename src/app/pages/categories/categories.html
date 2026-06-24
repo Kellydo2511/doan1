@@ -1,0 +1,27 @@
+<mat-card>
+  <h2>Danh mục sản phẩm</h2>
+
+  <button mat-raised-button color="primary" (click)="add()">
+    + Thêm danh mục
+  </button>
+
+  <div class="category-list">
+    <mat-card *ngFor="let c of categories" class="category-item">
+
+      <div class="info">
+        <h3>{{ c.name }}</h3>
+      </div>
+
+      <div class="actions">
+        <button mat-icon-button color="primary" (click)="edit(c)">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button color="warn" (click)="delete(c.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+    </mat-card>
+  </div>
+</mat-card>

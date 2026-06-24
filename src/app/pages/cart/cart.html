@@ -1,0 +1,67 @@
+<mat-card>
+
+  <h2>Giỏ hàng</h2>
+
+  <div
+    *ngFor="
+    let item of
+    cart.getCart()">
+
+    <h3>
+      {{item.product.name}}
+    </h3>
+
+    <p>
+      {{item.product.price | number}}đ
+    </p>
+
+    <button
+      mat-mini-fab
+      (click)="
+      cart.decrease(
+      item.product.id
+      )">
+
+      -
+
+    </button>
+
+    {{item.quantity}}
+
+    <button
+      mat-mini-fab
+      (click)="
+      cart.increase(
+      item.product.id
+      )">
+
+      +
+
+    </button>
+
+    <hr>
+
+  </div>
+
+  <h2>
+
+    Tổng:
+
+    {{
+      cart
+      .getTotal()
+      | number
+    }}đ
+
+  </h2>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="order()">
+
+    Gọi món
+
+  </button>
+
+</mat-card>

@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>
+  {{ data ? 'Cập nhật user' : 'Thêm user' }}
+</h2>
+
+<mat-dialog-content>
+
+  <form [formGroup]="form">
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Họ tên</mat-label>
+      <input matInput formControlName="fullName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Role</mat-label>
+
+      <mat-select formControlName="role">
+        <mat-option *ngFor="let r of roles" [value]="r">
+          {{ r }}
+        </mat-option>
+      </mat-select>
+
+    </mat-form-field>
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-button mat-dialog-close>Hủy</button>
+
+  <button mat-raised-button color="primary" (click)="save()">
+    Lưu
+  </button>
+
+</mat-dialog-actions>

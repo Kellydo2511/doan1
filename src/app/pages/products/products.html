@@ -1,0 +1,165 @@
+<mat-card>
+
+  <div class="header">
+
+    <h2>
+      Quản lý sản phẩm
+    </h2>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="add()">
+
+      <mat-icon>
+        add
+      </mat-icon>
+
+      Thêm sản phẩm
+
+    </button>
+
+  </div>
+
+  <mat-form-field>
+
+    <mat-label>
+      Tìm sản phẩm
+    </mat-label>
+
+    <input
+      matInput
+      [(ngModel)]="keyword"
+      (keyup)="search()">
+
+  </mat-form-field>
+
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    matSort>
+
+    <!-- image -->
+    <ng-container matColumnDef="image">
+      <th mat-header-cell *matHeaderCellDef>
+        Ảnh
+      </th>
+
+      <td mat-cell *matCellDef="let p">
+
+        <img
+          *ngIf="p.image"
+          [src]="p.image">
+
+      </td>
+    </ng-container>
+
+    <!-- name -->
+    <ng-container matColumnDef="name">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header>
+
+        Tên
+
+      </th>
+
+      <td mat-cell *matCellDef="let p">
+        {{p.name}}
+      </td>
+    </ng-container>
+
+    <!-- category -->
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>
+        Danh mục
+      </th>
+
+      <td mat-cell *matCellDef="let p">
+        {{p.category}}
+      </td>
+    </ng-container>
+
+    <!-- price -->
+    <ng-container matColumnDef="price">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header>
+
+        Giá
+
+      </th>
+
+      <td mat-cell *matCellDef="let p">
+        {{p.price | number}}đ
+      </td>
+    </ng-container>
+
+    <!-- quantity -->
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef>
+        Tồn kho
+      </th>
+
+      <td mat-cell *matCellDef="let p">
+        {{p.quantity}}
+      </td>
+    </ng-container>
+
+    <!-- action -->
+    <ng-container matColumnDef="action">
+
+      <th mat-header-cell *matHeaderCellDef>
+        Thao tác
+      </th>
+
+      <td mat-cell *matCellDef="let p">
+
+        <button
+          mat-icon-button
+          color="primary"
+          (click)="edit(p)">
+
+          <mat-icon>
+            edit
+          </mat-icon>
+
+        </button>
+
+        <button
+          mat-icon-button
+          color="warn"
+          (click)="delete(p.id)">
+
+          <mat-icon>
+            delete
+          </mat-icon>
+
+        </button>
+
+      </td>
+
+    </ng-container>
+
+    <tr
+      mat-header-row
+      *matHeaderRowDef="displayedColumns">
+    </tr>
+
+    <tr
+      mat-row
+      *matRowDef="
+      let row;
+      columns: displayedColumns">
+    </tr>
+
+  </table>
+
+  <mat-paginator
+    [pageSize]="5"
+    [pageSizeOptions]="[5,10,20]">
+  </mat-paginator>
+
+</mat-card>

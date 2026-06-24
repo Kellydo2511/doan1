@@ -1,0 +1,60 @@
+<mat-sidenav-container>
+
+  <mat-sidenav mode="side" opened>
+
+    <h2 class="logo">Coffee Admin</h2>
+
+    <mat-nav-list>
+
+      <a mat-list-item routerLink="/admin/dashboard">
+        <mat-icon>dashboard</mat-icon>
+        Dashboard
+      </a>
+      <a mat-list-item routerLink="/admin/products">
+        <mat-icon>coffee</mat-icon>
+        Sản phẩm
+      </a>
+
+      <a mat-list-item routerLink="/admin/categories">
+        <mat-icon>category</mat-icon>
+        Danh mục
+      </a>
+
+      <a mat-list-item routerLink="/admin/tables">
+        <mat-icon>table_restaurant</mat-icon>
+        Bàn
+      </a>
+      <a mat-list-item routerLink="/admin/users">
+        <mat-icon>person</mat-icon>
+        Nhân viên
+      </a>
+      <a mat-list-item routerLink="/admin/shop">
+        <mat-icon>shop</mat-icon>
+        Cửa hàng
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+
+    <mat-toolbar color="primary">
+
+      <span>Coffee Management</span>
+
+      <span class="spacer"></span>
+
+      <button mat-icon-button>
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

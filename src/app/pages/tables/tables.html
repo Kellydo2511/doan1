@@ -1,0 +1,34 @@
+<div class="grid">
+
+  <mat-card
+    *ngFor="let t of tables">
+
+    <h2>
+      Bàn {{t.number}}
+    </h2>
+
+    <p>
+      {{t.status}}
+    </p>
+
+    <p>
+
+      QR:
+
+      <br>
+
+      {{getQr(t.number)}}
+
+    </p>
+
+    <button
+      mat-raised-button
+      color="primary">
+
+      Xem QR
+
+    </button>
+
+  </mat-card>
+
+</div>

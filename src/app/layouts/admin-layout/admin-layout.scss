@@ -1,0 +1,22 @@
+mat-sidenav-container {
+  height: 100vh;
+}
+
+mat-sidenav {
+  width: 250px;
+}
+
+.logo {
+  text-align: center;
+  padding: 20px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.content {
+  padding: 20px;
+  background: #f4f6f9;
+  min-height: calc(100vh - 64px);
+}

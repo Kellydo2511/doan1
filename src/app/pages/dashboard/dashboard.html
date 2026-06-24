@@ -1,0 +1,33 @@
+<div class="grid">
+
+  <mat-card>
+    <h3>Doanh thu</h3>
+    <h1>{{ revenue | number }}đ</h1>
+  </mat-card>
+
+  <mat-card>
+    <h3>Đơn hàng</h3>
+    <h1>{{ orders }}</h1>
+  </mat-card>
+
+  <mat-card>
+    <h3>Sản phẩm</h3>
+    <h1>{{ products }}</h1>
+  </mat-card>
+
+  <mat-card>
+    <h3>Bàn</h3>
+    <h1>{{ tables }}</h1>
+  </mat-card>
+  <mat-card>
+
+<canvas
+baseChart
+[data]="barChartData"
+[type]="'bar'">
+
+</canvas>
+
+</mat-card>
+
+</div>

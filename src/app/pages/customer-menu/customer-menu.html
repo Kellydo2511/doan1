@@ -1,0 +1,50 @@
+<div class="header">
+
+  <h1>Bàn {{table}}</h1>
+
+  <button
+    mat-raised-button
+    color="primary"
+    routerLink="/cart">
+
+    Giỏ hàng
+
+  </button>
+
+</div>
+
+<div class="grid">
+
+  <mat-card
+    *ngFor="let p of products">
+
+    <img
+      mat-card-image
+      [src]="p.image">
+
+    <mat-card-content>
+
+      <h3>{{p.name}}</h3>
+
+      <p>
+        {{p.price | number}}đ
+      </p>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+
+      <button
+        mat-raised-button
+        color="accent"
+        (click)="add(p)">
+
+        Thêm vào giỏ
+
+      </button>
+
+    </mat-card-actions>
+
+  </mat-card>
+
+</div>

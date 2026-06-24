@@ -1,0 +1,24 @@
+<mat-toolbar color="primary">
+  <span>Cafe Management</span>
+</mat-toolbar>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>
+
+<nav class="bottom-nav">
+  <a routerLink="/customer/menu">
+    <mat-icon>restaurant_menu</mat-icon>
+    <span>Menu</span>
+  </a>
+
+  <a routerLink="/customer/cart">
+    <mat-icon>shopping_cart</mat-icon>
+    <span>Giỏ hàng</span>
+  </a>
+
+  <a routerLink="/customer/orders">
+    <mat-icon>receipt_long</mat-icon>
+    <span>Đơn hàng</span>
+  </a>
+</nav>

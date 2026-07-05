@@ -20,6 +20,11 @@
         Danh mục
       </a>
 
+      <a mat-list-item routerLink="/admin/orders">
+        <mat-icon>receipt_long</mat-icon>
+        Đơn hàng
+      </a>
+
       <a mat-list-item routerLink="/admin/tables">
         <mat-icon>table_restaurant</mat-icon>
         Bàn
@@ -45,8 +50,12 @@
 
       <span class="spacer"></span>
 
-      <button mat-icon-button>
-        <mat-icon>account_circle</mat-icon>
+      @if (userName) {
+        <span class="user-name">{{ userName }}</span>
+      }
+
+      <button mat-icon-button (click)="logout()" aria-label="Đăng xuất">
+        <mat-icon>logout</mat-icon>
       </button>
 
     </mat-toolbar>

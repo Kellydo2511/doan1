@@ -26,6 +26,7 @@ export class Login {
 
   form: FormGroup;
   error = '';
+  submitting = false;
 
   constructor(
     private fb: FormBuilder,
@@ -39,21 +40,40 @@ export class Login {
   }
 
   login() {
-
     if (this.form.invalid) {
       this.error = 'Vui lòng nhập đầy đủ thông tin';
       return;
     }
 
     const { username, password } = this.form.value;
+    this.error = '';
+    this.submitting = true;
 
-    const ok = this.auth.login(username!, password!);
+    this.auth.login(username!, password!).subscribe({
+      next: () => {
+        this.submitting = false;
+        this.redirectByRole();
+      },
+      error: (err: Error) => {
+        this.submitting = false;
+        this.error = err.message || 'Sai tài khoản hoặc mật khẩu';
+      }
+    });
+  }
 
-    if (ok) {
-      // FIX QUAN TRỌNG: tránh redirect loop
+  private redirectByRole(): void {
+    const role = this.auth.getRole();
+
+    if (role === 'Admin') {
       this.router.navigate(['/admin/dashboard']);
-    } else {
-      this.error = 'Sai tài khoản hoặc mật khẩu';
+      return;
     }
+
+    if (role === 'Staff' || role === 'Manager') {
+      this.router.navigate(['/shop']);
+      return;
+    }
+
+    this.router.navigate(['/no-access']);
   }
 }

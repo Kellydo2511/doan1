@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { MatCardModule } from '@angular/material/card';
@@ -8,12 +8,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { CategoryDialog } from './category-dialog/category-dialog';
-
-export interface Category {
-  id: number;
-  name: string;
-  status: boolean;
-}
+import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog';
+import { CategoryService } from '../../services/category.service';
+import { Category } from '../../interfaces/category';
 
 @Component({
   selector: 'app-categories',
@@ -27,64 +24,95 @@ export interface Category {
   templateUrl: './categories.html',
   styleUrl: './categories.scss',
 })
-export class Categories {
+export class Categories implements OnInit {
 
-  categories: Category[] = [
-    { id: 1, name: 'Cà phê', status: true },
-    { id: 2, name: 'Trà', status: true },
-    { id: 3, name: 'Đá xay', status: true },
-    { id: 4, name: 'Nước ép', status: true }
-  ];
+  categories: Category[] = [];
 
   constructor(
+    private categoryService: CategoryService,
     private dialog: MatDialog,
     private snackBar: MatSnackBar
   ) {}
 
-  // ➕ Add
-  add() {
+  ngOnInit(): void {
+    this.loadCategories();
+  }
+
+  loadCategories(): void {
+    this.categoryService.getAll({ page: 1, pageSize: 100 }).subscribe({
+      next: result => {
+        this.categories = result.items;
+      },
+      error: err => this.showError(err.message)
+    });
+  }
+
+  add(): void {
     const dialogRef = this.dialog.open(CategoryDialog, {
       width: '400px'
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (!result) return;
+      if (!result) {
+        return;
+      }
 
-      result.id = Date.now();
-
-      this.categories = [
-        ...this.categories,
-        result
-      ];
-
-      this.snackBar.open('Thêm danh mục thành công', 'Đóng', {
-        duration: 2000
+      this.categoryService.create({
+        name: result.name,
+        isActive: result.isActive
+      }).subscribe({
+        next: () => {
+          this.loadCategories();
+          this.snackBar.open('Thêm danh mục thành công', 'Đóng', { duration: 2000 });
+        },
+        error: err => this.showError(err.message)
       });
     });
   }
 
-  // ✏️ Edit
-  edit(category: Category) {
+  edit(category: Category): void {
     const dialogRef = this.dialog.open(CategoryDialog, {
       width: '400px',
       data: category
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (!result) return;
+      if (!result) {
+        return;
+      }
 
-      this.categories = this.categories.map(c =>
-        c.id === result.id ? result : c
-      );
+      this.categoryService.update(category.id, {
+        name: result.name,
+        isActive: result.isActive
+      }).subscribe({
+        next: () => {
+          this.loadCategories();
+          this.snackBar.open('Cập nhật danh mục thành công', 'Đóng', { duration: 2000 });
+        },
+        error: err => this.showError(err.message)
+      });
     });
   }
 
-  // ❌ Delete
-  delete(id: number) {
-    this.categories = this.categories.filter(c => c.id !== id);
+  delete(id: number): void {
+    const dialogRef = this.dialog.open(ConfirmDialog);
 
-    this.snackBar.open('Xóa thành công', 'Đóng', {
-      duration: 2000
+    dialogRef.afterClosed().subscribe(confirmed => {
+      if (!confirmed) {
+        return;
+      }
+
+      this.categoryService.delete(id).subscribe({
+        next: () => {
+          this.loadCategories();
+          this.snackBar.open('Xóa thành công', 'Đóng', { duration: 2000 });
+        },
+        error: err => this.showError(err.message)
+      });
     });
+  }
+
+  private showError(message: string): void {
+    this.snackBar.open(message, 'Đóng', { duration: 3000 });
   }
 }

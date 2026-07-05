@@ -1,0 +1,23 @@
+.meta p {
+  margin: 4px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.total {
+  margin-top: 12px;
+  font-weight: 600;
+  color: #2e7d32;
+  text-align: right;
+}

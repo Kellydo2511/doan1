@@ -1,0 +1,40 @@
+<h2 mat-dialog-title>Chi tiết đơn {{ order.orderCode }}</h2>
+
+<mat-dialog-content>
+  <div class="meta">
+    <p><strong>Bàn:</strong> {{ tableLabel() }}</p>
+    <p><strong>Nhân viên / Nguồn:</strong> {{ staffLabel() }}</p>
+    <p><strong>Trạng thái:</strong> {{ statusLabel(order.status) }}</p>
+    <p><strong>Thời gian:</strong> {{ formatDate(order.createdAt) }}</p>
+    @if (order.notes) {
+      <p><strong>Ghi chú:</strong> {{ order.notes }}</p>
+    }
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Món</th>
+        <th>SL</th>
+        <th>Đơn giá</th>
+        <th>Thành tiền</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of order.items; track item.id) {
+        <tr>
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ formatVnd(item.unitPrice) }}</td>
+          <td>{{ formatVnd(item.subTotal) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p class="total">Tổng: {{ formatVnd(order.totalAmount) }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Đóng</button>
+</mat-dialog-actions>

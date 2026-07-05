@@ -1,7 +1,8 @@
 import {
   Component,
   ViewChild,
-  AfterViewInit
+  AfterViewInit,
+  OnInit
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
@@ -14,7 +15,8 @@ import {
 
 import {
   MatPaginator,
-  MatPaginatorModule
+  MatPaginatorModule,
+  PageEvent
 } from '@angular/material/paginator';
 
 import {
@@ -41,6 +43,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { Product } from '../../interfaces/product';
 import { ProductDialog } from './product-dialog/product-dialog';
 import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog';
+import { ProductService } from '../../services/product.service';
 
 @Component({
   selector: 'app-products',
@@ -62,34 +65,22 @@ import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog';
   templateUrl: './products.html',
   styleUrl: './products.scss'
 })
-export class Products
-  implements AfterViewInit {
+export class Products implements OnInit, AfterViewInit {
 
   displayedColumns = [
     'image',
     'name',
     'categoryName',
     'price',
-    'quantity',
+    'stock',
     'action'
   ];
 
-  dataSource =
-    new MatTableDataSource<Product>([
-      {
-        id: 1,
-        name: 'Cà phê sữa',
-        categoryId: 1,
-        categoryName: 'Cà phê',
-        price: 30000,
-        quantity: 50,
-        description: '',
-        image: '',
-        status: true
-      }
-    ]);
-
+  dataSource = new MatTableDataSource<Product>([]);
   keyword = '';
+  totalCount = 0;
+  pageIndex = 0;
+  pageSize = 10;
 
   @ViewChild(MatPaginator)
   paginator!: MatPaginator;
@@ -98,125 +89,109 @@ export class Products
   sort!: MatSort;
 
   constructor(
+    private productService: ProductService,
     private dialog: MatDialog,
     private snackBar: MatSnackBar
   ) {}
 
-  ngAfterViewInit() {
-
-    this.dataSource.paginator =
-      this.paginator;
-
-    this.dataSource.sort =
-      this.sort;
-
+  ngOnInit(): void {
+    this.loadProducts();
   }
 
-  search() {
-
-    this.dataSource.filter =
-      this.keyword
-        .trim()
-        .toLowerCase();
-
+  ngAfterViewInit(): void {
+    this.dataSource.sort = this.sort;
   }
 
-  add() {
+  loadProducts(): void {
+    this.productService.getAll({
+      search: this.keyword.trim() || undefined,
+      page: this.pageIndex + 1,
+      pageSize: this.pageSize
+    }).subscribe({
+      next: result => {
+        this.dataSource.data = result.items;
+        this.totalCount = result.totalCount;
+      },
+      error: err => this.showError(err.message)
+    });
+  }
 
-    const dialogRef =
-      this.dialog.open(
-        ProductDialog,
-        {
-          width: '600px'
-        }
-      );
+  search(): void {
+    this.pageIndex = 0;
 
-    dialogRef.afterClosed()
-      .subscribe(result => {
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
 
-        if (!result) {
-          return;
-        }
+    this.loadProducts();
+  }
 
-        result.id =
-          Date.now();
+  onPageChange(event: PageEvent): void {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.loadProducts();
+  }
 
-        this.dataSource.data = [
-          ...this.dataSource.data,
-          result
-        ];
+  add(): void {
+    const dialogRef = this.dialog.open(ProductDialog, {
+      width: '600px'
+    });
 
-        this.snackBar.open(
-          'Thêm sản phẩm thành công',
-          'Đóng',
-          {
-            duration: 2000
-          }
-        );
+    dialogRef.afterClosed().subscribe(result => {
+      if (!result) {
+        return;
+      }
 
+      this.productService.create(result).subscribe({
+        next: () => {
+          this.loadProducts();
+          this.snackBar.open('Thêm sản phẩm thành công', 'Đóng', { duration: 2000 });
+        },
+        error: err => this.showError(err.message)
       });
-
+    });
   }
 
-  edit(product: Product) {
+  edit(product: Product): void {
+    const dialogRef = this.dialog.open(ProductDialog, {
+      width: '600px',
+      data: product
+    });
 
-    const dialogRef =
-      this.dialog.open(
-        ProductDialog,
-        {
-          width: '600px',
-          data: product
-        }
-      );
+    dialogRef.afterClosed().subscribe(result => {
+      if (!result) {
+        return;
+      }
 
-    dialogRef.afterClosed()
-      .subscribe(result => {
-
-        if (!result) {
-          return;
-        }
-
-        this.dataSource.data =
-          this.dataSource.data.map(
-            x =>
-              x.id === result.id
-                ? result
-                : x
-          );
-
+      this.productService.update(product.id, result).subscribe({
+        next: () => {
+          this.loadProducts();
+          this.snackBar.open('Cập nhật sản phẩm thành công', 'Đóng', { duration: 2000 });
+        },
+        error: err => this.showError(err.message)
       });
-
+    });
   }
 
-  delete(id: number) {
+  delete(id: number): void {
+    const dialogRef = this.dialog.open(ConfirmDialog);
 
-    const dialogRef =
-      this.dialog.open(
-        ConfirmDialog
-      );
+    dialogRef.afterClosed().subscribe(confirmed => {
+      if (!confirmed) {
+        return;
+      }
 
-    dialogRef.afterClosed()
-      .subscribe(result => {
-
-        if (!result) {
-          return;
-        }
-
-        this.dataSource.data =
-          this.dataSource.data.filter(
-            x => x.id !== id
-          );
-
-        this.snackBar.open(
-          'Xóa thành công',
-          'Đóng',
-          {
-            duration: 2000
-          }
-        );
-
+      this.productService.delete(id).subscribe({
+        next: () => {
+          this.loadProducts();
+          this.snackBar.open('Xóa thành công', 'Đóng', { duration: 2000 });
+        },
+        error: err => this.showError(err.message)
       });
-
+    });
   }
 
+  private showError(message: string): void {
+    this.snackBar.open(message, 'Đóng', { duration: 3000 });
+  }
 }

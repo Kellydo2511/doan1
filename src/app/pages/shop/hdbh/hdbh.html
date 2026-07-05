@@ -1,49 +1,59 @@
-<div class="order-details">
-    <h3>Hóa đơn bán hàng</h3>
+@if (vm$ | async; as vm) {
+  <div class="order-details">
+    <h3>
+      @if (vm.isTakeAway) {
+        Take away
+      } @else {
+        Bàn {{ vm.selectedTable < 10 ? '0' + vm.selectedTable : vm.selectedTable }}
+      }
+    </h3>
+
     <div class="search-input">
-      <input type="text" placeholder="Nhập mã/Tên món cần tìm">
-      <button>Tìm kiếm</button>
+      <input type="text" placeholder="Nhập mã/Tên món cần tìm" [(ngModel)]="search" />
     </div>
+
     <table>
       <tr>
         <th>Tên món</th>
-        <th>Số lượng</th>
+        <th>SL</th>
         <th>Thành tiền</th>
       </tr>
-      <tr>
-        <td>Trà thạch đào</td>
-        <td>1</td>
-        <td>49.000 VND <button>X</button></td>
-      </tr>
-      <tr>
-        <td>Black Coffee</td>
-        <td>1</td>
-        <td>25.000 VND <button>X</button></td>
-      </tr>
-      <tr>
-        <td>Cappuccino</td>
-        <td>2</td>
-        <td>65.000 VND <button>X</button></td>
-      </tr>
-      <tr>
-        <td>Irish Coffee</td>
-        <td>1</td>
-        <td>50.000 VND <button>X</button></td>
-      </tr>
-      <tr>
-        <td>Mousse Cacao</td>
-        <td>2</td>
-        <td>29.000 VND <button>X</button></td>
-      </tr>
-      <tr>
-        <td>Phô mai Caramel</td>
-        <td>1</td>
-        <td>29.000 VND <button>X</button></td>
-      </tr>
+      @if (filteredCart(vm.cart).length === 0) {
+        <tr>
+          <td colspan="3">Chưa có món trong giỏ</td>
+        </tr>
+      } @else {
+        @for (item of filteredCart(vm.cart); track item.productId) {
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>
+              {{ formatVnd(lineTotal(item)) }}
+              @if (!vm.currentOrder) {
+                <button type="button" class="remove-btn" (click)="removeItem(item.productId)">X</button>
+              }
+            </td>
+          </tr>
+        }
+      }
     </table>
+
     <div class="total">
-      <div class="price">341.000 VND</div>
+      <div class="price">{{ formatVnd(cartTotal(vm.cart)) }}</div>
       <p>Tổng tiền</p>
     </div>
-    <button>Tạo đơn</button>
+
+    <button
+      type="button"
+      class="create-btn"
+      [disabled]="creating || vm.cart.length === 0 || !!vm.currentOrder"
+      (click)="createOrder(vm)"
+    >
+      {{ creating ? 'Đang tạo...' : 'Tạo đơn' }}
+    </button>
+
+    @if (vm.currentOrder) {
+      <p class="order-created">Đơn {{ vm.currentOrder.orderCode }} đã tạo — thanh toán bên phải.</p>
+    }
   </div>
+}

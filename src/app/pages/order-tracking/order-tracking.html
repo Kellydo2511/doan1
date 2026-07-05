@@ -1,11 +1,42 @@
 <mat-card>
+  <h1>Trạng thái đơn hàng</h1>
+  <p class="subtitle">Bàn {{ cart.getTable() }}</p>
 
-  <h1>
-    Trạng thái đơn hàng
-  </h1>
+  <div class="lookup">
+    <input
+      type="text"
+      placeholder="Nhập mã đơn (ORD...)"
+      [(ngModel)]="lookupCode"
+    />
+    <button mat-raised-button color="primary" (click)="trackByCode()">Tra cứu</button>
+    <button mat-stroked-button (click)="loadOrders()">Làm mới</button>
+  </div>
 
-  <h2>
-    {{status}}
-  </h2>
+  @if (loading) {
+    <p class="status">Đang tải...</p>
+  } @else if (orders.length === 0) {
+    <p class="status">Chưa có đơn hàng. Gọi món từ menu để theo dõi tại đây.</p>
+  } @else {
+    @for (order of orders; track order.id) {
+      <div class="order-card">
+        <div class="order-header">
+          <div>
+            <strong>{{ order.orderCode }}</strong>
+            <p>{{ formatDate(order.createdAt) }}</p>
+          </div>
+          <span class="status-badge" [class]="statusClass(order.status)">
+            {{ statusLabel(order.status) }}
+          </span>
+        </div>
 
+        <ul>
+          @for (item of order.items; track item.id) {
+            <li>{{ item.productName }} × {{ item.quantity }}</li>
+          }
+        </ul>
+
+        <p class="total">Tổng: {{ formatVnd(order.totalAmount) }}</p>
+      </div>
+    }
+  }
 </mat-card>

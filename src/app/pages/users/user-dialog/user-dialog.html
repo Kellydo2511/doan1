@@ -1,5 +1,5 @@
 <h2 mat-dialog-title>
-  {{ data ? 'Cập nhật user' : 'Thêm user' }}
+  {{ isEdit ? 'Cập nhật user' : 'Thêm nhân viên' }}
 </h2>
 
 <mat-dialog-content>
@@ -16,21 +16,36 @@
       <input matInput formControlName="username">
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100">
-      <mat-label>Password</mat-label>
-      <input matInput type="password" formControlName="password">
-    </mat-form-field>
+    @if (!isEdit) {
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Mật khẩu</mat-label>
+        <input matInput type="password" formControlName="password">
+      </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100">
-      <mat-label>Role</mat-label>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Xác nhận mật khẩu</mat-label>
+        <input matInput type="password" formControlName="confirmPassword">
+      </mat-form-field>
 
-      <mat-select formControlName="role">
-        <mat-option *ngFor="let r of roles" [value]="r">
-          {{ r }}
-        </mat-option>
-      </mat-select>
+      @if (form.hasError('passwordMismatch') && form.get('confirmPassword')?.touched) {
+        <p class="error">Mật khẩu xác nhận không khớp</p>
+      }
 
-    </mat-form-field>
+      <p class="hint">Tài khoản mới sẽ được tạo với role Staff.</p>
+    }
+
+    @if (isEdit) {
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Role</mat-label>
+
+        <mat-select formControlName="roleId">
+          @for (r of roles; track r.id) {
+            <mat-option [value]="r.id">{{ r.name }}</mat-option>
+          }
+        </mat-select>
+
+      </mat-form-field>
+    }
 
   </form>
 

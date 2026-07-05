@@ -9,9 +9,11 @@
     <mat-label>Danh mục</mat-label>
 
     <mat-select formControlName="categoryId">
-      <mat-option *ngFor="let c of categories" [value]="c.id">
-        {{ c.name }}
-      </mat-option>
+      @for (c of categories; track c.id) {
+        <mat-option [value]="c.id">
+          {{ c.name }}
+        </mat-option>
+      }
     </mat-select>
 
   </mat-form-field>
@@ -23,7 +25,7 @@
 
   <mat-form-field appearance="outline">
     <mat-label>Tồn kho</mat-label>
-    <input matInput type="number" formControlName="quantity">
+    <input matInput type="number" formControlName="stock">
   </mat-form-field>
 
   <mat-form-field appearance="outline">
@@ -31,4 +33,19 @@
     <textarea matInput formControlName="description"></textarea>
   </mat-form-field>
 
+  <mat-slide-toggle formControlName="isActive">
+    Đang bán
+  </mat-slide-toggle>
+
+  @if (previewImage) {
+    <img [src]="previewImage" alt="Preview" class="preview-image">
+  }
+
+  <input type="file" accept="image/*" (change)="onFileChange($event)">
+
 </form>
+
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Hủy</button>
+  <button mat-raised-button color="primary" (click)="save()">Lưu</button>
+</div>

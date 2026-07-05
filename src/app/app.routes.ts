@@ -25,7 +25,7 @@ export const routes: Routes = [
         path: 'cart',
         loadComponent: () =>
           import('./pages/cart/cart')
-            .then(m => m.cart)
+            .then(m => m.CustomerCart)
       },
 
       {
@@ -51,6 +51,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/auth/login/login')
         .then(m => m.Login)
+  },
+
+  {
+    path: 'no-access',
+    loadComponent: () =>
+      import('./shared/no-access/no-access')
+        .then(m => m.NoAccess)
   },
 
   // =====================
@@ -94,6 +101,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/categories/categories')
             .then(m => m.Categories)
+      },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('./pages/orders/orders')
+            .then(m => m.Orders)
       },
       {
         path: 'tables',

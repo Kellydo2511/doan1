@@ -1,14 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { QRCodeComponent } from 'angularx-qrcode';
 
-import { MatCardModule }
-from '@angular/material/card';
-
-import { MatButtonModule }
-from '@angular/material/button';
-import { QRCodeComponent }
-from 'angularx-qrcode';
-
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-tables',
@@ -16,41 +12,21 @@ from 'angularx-qrcode';
   imports: [
     CommonModule,
     MatCardModule,
-    MatButtonModule
+    MatButtonModule,
+    QRCodeComponent
   ],
   templateUrl: './tables.html',
   styleUrl: './tables.scss'
 })
 export class Tables {
 
-  tables = [
+  readonly tables = Array.from({ length: 10 }, (_, index) => index + 1);
 
-    {
-      number: 1,
-      status: 'Trống'
-    },
-
-    {
-      number: 2,
-      status: 'Đang phục vụ'
-    },
-
-    {
-      number: 3,
-      status: 'Trống'
-    },
-
-    {
-      number: 4,
-      status: 'Đang phục vụ'
-    }
-
-  ];
-
-  getQr(table: number) {
-
-    return `https://localhost:4200/menu?table=${table}`;
-
+  getQrUrl(table: number): string {
+    return `${environment.appUrl}/customer/menu?table=${table}`;
   }
 
+  openMenu(table: number): void {
+    window.open(this.getQrUrl(table), '_blank');
+  }
 }

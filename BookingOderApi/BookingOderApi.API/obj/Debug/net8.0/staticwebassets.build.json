@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "RZPm/5qzgA7q1qhFdHIXwjnP3QxvWR2oEWBxtXY0o8w=",
+  "Source": "BookingOderApi.API",
+  "BasePath": "_content/BookingOderApi.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

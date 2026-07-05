@@ -1,0 +1,12 @@
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\bin\Debug\net8.0\BookingOderApi.Domain.deps.json
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\bin\Debug\net8.0\BookingOderApi.Domain.dll
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\bin\Debug\net8.0\BookingOderApi.Domain.pdb
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\BookingOderApi.Domain.GeneratedMSBuildEditorConfig.editorconfig
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\BookingOderApi.Domain.AssemblyInfoInputs.cache
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\BookingOderApi.Domain.AssemblyInfo.cs
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\BookingOderApi.Domain.csproj.CoreCompileInputs.cache
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\BookingOderApi.Domain.sourcelink.json
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\BookingOderApi.Domain.dll
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\refint\BookingOderApi.Domain.dll
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\BookingOderApi.Domain.pdb
+F:\myProgram\doan1\BookingOderApi\BookingOderApi.Domain\obj\Debug\net8.0\ref\BookingOderApi.Domain.dll

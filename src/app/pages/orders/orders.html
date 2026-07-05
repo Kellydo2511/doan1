@@ -1,113 +1,83 @@
 <mat-card>
+  <div class="header">
+    <h2>Quản lý đơn hàng</h2>
+  </div>
 
-<h2>
-Quản lý đơn hàng
-</h2>
+  <div class="filters">
+    <mat-form-field>
+      <mat-label>Tìm mã đơn</mat-label>
+      <input matInput [(ngModel)]="keyword" (keyup.enter)="search()" placeholder="ORD...">
+    </mat-form-field>
 
-<table
-mat-table
-[dataSource]="orders">
+    <mat-form-field>
+      <mat-label>Trạng thái</mat-label>
+      <mat-select [(ngModel)]="statusFilter" (selectionChange)="onStatusChange()">
+        @for (option of statusOptions; track option.value) {
+          <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
-<ng-container
-matColumnDef="id">
+    <button mat-raised-button color="primary" (click)="search()">Tìm</button>
+  </div>
 
-<th
-mat-header-cell
-*matHeaderCellDef>
+  <table mat-table [dataSource]="orders" class="mat-elevation-z8">
+    <ng-container matColumnDef="orderCode">
+      <th mat-header-cell *matHeaderCellDef>Mã đơn</th>
+      <td mat-cell *matCellDef="let o">{{ o.orderCode }}</td>
+    </ng-container>
 
-Mã
+    <ng-container matColumnDef="tableNumber">
+      <th mat-header-cell *matHeaderCellDef>Bàn</th>
+      <td mat-cell *matCellDef="let o">{{ tableLabel(o) }}</td>
+    </ng-container>
 
-</th>
+    <ng-container matColumnDef="userFullName">
+      <th mat-header-cell *matHeaderCellDef>Nguồn</th>
+      <td mat-cell *matCellDef="let o">{{ staffLabel(o) }}</td>
+    </ng-container>
 
-<td
-mat-cell
-*matCellDef="let o">
+    <ng-container matColumnDef="totalAmount">
+      <th mat-header-cell *matHeaderCellDef>Tổng</th>
+      <td mat-cell *matCellDef="let o">{{ formatVnd(o.totalAmount) }}</td>
+    </ng-container>
 
-{{o.id}}
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Trạng thái</th>
+      <td mat-cell *matCellDef="let o">
+        <span class="status-badge" [class]="statusClass(o.status)">
+          {{ statusLabel(o.status) }}
+        </span>
+      </td>
+    </ng-container>
 
-</td>
+    <ng-container matColumnDef="createdAt">
+      <th mat-header-cell *matHeaderCellDef>Thời gian</th>
+      <td mat-cell *matCellDef="let o">{{ formatDate(o.createdAt) }}</td>
+    </ng-container>
 
-</ng-container>
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>Chi tiết</th>
+      <td mat-cell *matCellDef="let o">
+        <button mat-icon-button color="primary" (click)="viewDetail(o)" aria-label="Xem chi tiết">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </td>
+    </ng-container>
 
-<ng-container
-matColumnDef="table">
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
 
-<th
-mat-header-cell
-*matHeaderCellDef>
+  @if (orders.length === 0) {
+    <p class="empty">Không có đơn hàng phù hợp.</p>
+  }
 
-Bàn
-
-</th>
-
-<td
-mat-cell
-*matCellDef="let o">
-
-{{o.table}}
-
-</td>
-
-</ng-container>
-
-<ng-container
-matColumnDef="total">
-
-<th
-mat-header-cell
-*matHeaderCellDef>
-
-Tổng
-
-</th>
-
-<td
-mat-cell
-*matCellDef="let o">
-
-{{o.total | number}}đ
-
-</td>
-
-</ng-container>
-
-<ng-container
-matColumnDef="status">
-
-<th
-mat-header-cell
-*matHeaderCellDef>
-
-Trạng thái
-
-</th>
-
-<td
-mat-cell
-*matCellDef="let o">
-
-{{o.status}}
-
-</td>
-
-</ng-container>
-
-<tr
-mat-header-row
-*matHeaderRowDef="
-displayedColumns">
-
-</tr>
-
-<tr
-mat-row
-*matRowDef="
-let row;
-columns:
-displayedColumns">
-
-</tr>
-
-</table>
-
+  <mat-paginator
+    [length]="totalCount"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[5, 10, 20]"
+    (page)="onPageChange($event)">
+  </mat-paginator>
 </mat-card>

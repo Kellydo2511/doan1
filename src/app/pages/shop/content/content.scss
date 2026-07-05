@@ -1,22 +1,102 @@
+.content-panel {
+  padding: 8px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.toolbar input {
+  flex: 1;
+}
+
+.status {
+  padding: 12px;
+  color: #666;
+}
+
 .card-container {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
 }
 
 .card {
-    width: calc(25% - 10px);
-    margin-bottom: 20px; 
+  width: calc(25% - 8px);
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.no-image {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eceff1;
+  color: #546e7a;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 8px 8px 0 0;
+}
+
+.card-body {
+  padding: 8px;
+}
+
+.card-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.card-text {
+  display: block;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.stock {
+  display: block;
+  color: #888;
+  font-size: 12px;
 }
 
 @media (max-width: 768px) {
-    .card {
-      width: calc(50% - 10px);
-    }
+  .card {
+    width: calc(50% - 8px);
   }
-  
-  @media (max-width: 480px) {
-    .card {
-      width: calc(100% - 10px);
-    }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 100%;
   }
+}

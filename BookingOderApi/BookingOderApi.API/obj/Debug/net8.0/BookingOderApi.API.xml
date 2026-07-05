@@ -1,0 +1,300 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BookingOderApi.API</name>
+    </assembly>
+    <members>
+        <member name="T:BookingOderApi.API.Controllers.AuthController">
+            <summary>
+            Authentication endpoints for login, registration and account management.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.AuthController.Login(BookingOderApi.Application.DTOs.Auth.LoginRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Authenticates a user and returns a JWT token.
+            </summary>
+            <param name="request">Login credentials.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>JWT token and user profile.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.AuthController.Register(BookingOderApi.Application.DTOs.Auth.RegisterRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Registers a new staff account.
+            </summary>
+            <param name="request">Registration information.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>JWT token and user profile.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.AuthController.GetCurrentUser(System.Threading.CancellationToken)">
+            <summary>
+            Gets the profile of the currently authenticated user.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Current user profile.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.AuthController.ChangePassword(BookingOderApi.Application.DTOs.Auth.ChangePasswordRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Changes the password of the currently authenticated user.
+            </summary>
+            <param name="request">Current and new password.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Success message.</returns>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.CategoriesController">
+            <summary>
+            Category management endpoints.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CategoriesController.GetAll(BookingOderApi.Application.DTOs.Categories.CategoryQueryDto,System.Threading.CancellationToken)">
+            <summary>
+            Gets a paginated list of categories with optional name search.
+            </summary>
+            <param name="query">Pagination and search parameters.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Paginated category list.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CategoriesController.GetById(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets a category by id.
+            </summary>
+            <param name="id">Category id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Category details.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CategoriesController.Create(BookingOderApi.Application.DTOs.Categories.CreateCategoryRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new category.
+            </summary>
+            <param name="request">Category information.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Created category.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CategoriesController.Update(System.Int32,BookingOderApi.Application.DTOs.Categories.UpdateCategoryRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Updates an existing category.
+            </summary>
+            <param name="id">Category id.</param>
+            <param name="request">Updated category information.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Updated category.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CategoriesController.Delete(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a category.
+            </summary>
+            <param name="id">Category id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Success message.</returns>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.CustomerController">
+            <summary>
+            Public customer endpoints for QR menu ordering and order tracking.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CustomerController.GetMenu(System.Threading.CancellationToken)">
+            <summary>
+            Gets the public menu (active products with available stock).
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Available products.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CustomerController.PlaceOrder(BookingOderApi.Application.DTOs.Orders.CreateCustomerOrderRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Places a customer order from QR menu (no login required).
+            </summary>
+            <param name="request">Table number and order items.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Created order.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.CustomerController.TrackOrder(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Tracks an order by its order code.
+            </summary>
+            <param name="orderCode">Order code (e.g. ORD20260704150001).</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Order details and status.</returns>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.DashboardController">
+            <summary>
+            Dashboard statistics endpoints.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.DashboardController.GetDashboard(System.Threading.CancellationToken)">
+            <summary>
+            Gets dashboard statistics including revenue, orders and top products.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Dashboard summary data.</returns>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.HealthController">
+            <summary>
+            Health check endpoints.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.HealthController.Get">
+            <summary>
+            Checks whether the API is running.
+            </summary>
+            <returns>Health status.</returns>
+            <response code="200">API is healthy.</response>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.OrdersController">
+            <summary>
+            Order management endpoints.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.OrdersController.Create(BookingOderApi.Application.DTOs.Orders.CreateOrderRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new order with multiple products and deducts stock.
+            </summary>
+            <param name="request">Order information and items.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Created order.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.OrdersController.GetAll(BookingOderApi.Application.DTOs.Orders.OrderQueryDto,System.Threading.CancellationToken)">
+            <summary>
+            Gets a paginated list of orders. Admin sees all; staff sees own orders only.
+            </summary>
+            <param name="query">Search, status filter and pagination.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Paginated order list.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.OrdersController.GetById(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets order details by id.
+            </summary>
+            <param name="id">Order id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Order details.</returns>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.PaymentsController">
+            <summary>
+            Payment endpoints for manual order checkout.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.PaymentsController.Pay(BookingOderApi.Application.DTOs.Payments.CreatePaymentRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Processes payment for a pending order. Order status changes to Paid.
+            </summary>
+            <param name="request">Order id and payment method.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Payment details.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.PaymentsController.GetById(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets payment details by id.
+            </summary>
+            <param name="id">Payment id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Payment details.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.PaymentsController.GetByOrderId(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets payment details by order id.
+            </summary>
+            <param name="orderId">Order id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Payment details.</returns>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.ProductsController">
+            <summary>
+            Product management endpoints.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.ProductsController.GetAll(BookingOderApi.Application.DTOs.Products.ProductQueryDto,System.Threading.CancellationToken)">
+            <summary>
+            Gets a paginated list of products with search, category filter and sorting.
+            </summary>
+            <param name="query">Query parameters.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Paginated product list.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.ProductsController.GetById(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets a product by id.
+            </summary>
+            <param name="id">Product id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Product details.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.ProductsController.Create(BookingOderApi.Application.DTOs.Products.CreateProductRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new product.
+            </summary>
+            <param name="request">Product information.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Created product.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.ProductsController.Update(System.Int32,BookingOderApi.Application.DTOs.Products.UpdateProductRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Updates an existing product.
+            </summary>
+            <param name="id">Product id.</param>
+            <param name="request">Updated product information.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Updated product.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.ProductsController.Delete(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a product.
+            </summary>
+            <param name="id">Product id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Success message.</returns>
+        </member>
+        <member name="T:BookingOderApi.API.Controllers.UsersController">
+            <summary>
+            User management endpoints for administrators.
+            </summary>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.UsersController.GetAll(BookingOderApi.Application.DTOs.Users.UserQueryDto,System.Threading.CancellationToken)">
+            <summary>
+            Gets a paginated list of users with optional search.
+            </summary>
+            <param name="query">Pagination and search parameters.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Paginated user list.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.UsersController.GetById(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets a user by id.
+            </summary>
+            <param name="id">User id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>User details.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.UsersController.Update(System.Int32,BookingOderApi.Application.DTOs.Users.UpdateUserRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Updates a user profile and role. Password cannot be changed here.
+            </summary>
+            <param name="id">User id.</param>
+            <param name="request">Updated user information.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Updated user.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.UsersController.Delete(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a user. Admin cannot delete their own account.
+            </summary>
+            <param name="id">User id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Success message.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.UsersController.Lock(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Locks a user account.
+            </summary>
+            <param name="id">User id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Success message.</returns>
+        </member>
+        <member name="M:BookingOderApi.API.Controllers.UsersController.Unlock(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Unlocks a user account.
+            </summary>
+            <param name="id">User id.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Success message.</returns>
+        </member>
+    </members>
+</doc>

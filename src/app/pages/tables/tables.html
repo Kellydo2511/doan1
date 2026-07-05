@@ -1,34 +1,24 @@
+<mat-card class="page-header">
+  <h2>QR bàn</h2>
+  <p>Quét mã để mở menu đặt món cho từng bàn.</p>
+</mat-card>
+
 <div class="grid">
+  @for (table of tables; track table) {
+    <mat-card>
+      <h3>Bàn {{ table }}</h3>
 
-  <mat-card
-    *ngFor="let t of tables">
+      <qrcode
+        [qrdata]="getQrUrl(table)"
+        [width]="140"
+        [errorCorrectionLevel]="'M'"
+      />
 
-    <h2>
-      Bàn {{t.number}}
-    </h2>
+      <p class="url">{{ getQrUrl(table) }}</p>
 
-    <p>
-      {{t.status}}
-    </p>
-
-    <p>
-
-      QR:
-
-      <br>
-
-      {{getQr(t.number)}}
-
-    </p>
-
-    <button
-      mat-raised-button
-      color="primary">
-
-      Xem QR
-
-    </button>
-
-  </mat-card>
-
+      <button mat-raised-button color="primary" (click)="openMenu(table)">
+        Mở menu
+      </button>
+    </mat-card>
+  }
 </div>

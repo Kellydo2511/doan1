@@ -1,50 +1,58 @@
 <div class="header">
+  <div>
+    <h1>Bàn {{ table }}</h1>
+    <p class="subtitle">Quét QR · Gọi món trực tiếp</p>
+  </div>
 
-  <h1>Bàn {{table}}</h1>
-
-  <button
-    mat-raised-button
-    color="primary"
-    routerLink="/cart">
-
+  <button mat-raised-button color="primary" routerLink="/customer/cart">
     Giỏ hàng
-
+    @if (cartCount() > 0) {
+      <span class="badge">{{ cartCount() }}</span>
+    }
   </button>
-
 </div>
 
-<div class="grid">
-
-  <mat-card
-    *ngFor="let p of products">
-
-    <img
-      mat-card-image
-      [src]="p.image">
-
-    <mat-card-content>
-
-      <h3>{{p.name}}</h3>
-
-      <p>
-        {{p.price | number}}đ
-      </p>
-
-    </mat-card-content>
-
-    <mat-card-actions>
-
-      <button
-        mat-raised-button
-        color="accent"
-        (click)="add(p)">
-
-        Thêm vào giỏ
-
-      </button>
-
-    </mat-card-actions>
-
-  </mat-card>
-
+<div class="toolbar">
+  <input
+    type="text"
+    placeholder="Tìm món..."
+    [(ngModel)]="search"
+    (ngModelChange)="onSearchChange()"
+  />
+  <select [(ngModel)]="selectedCategory" (ngModelChange)="onCategoryChange()">
+    <option value="">Tất cả</option>
+    @for (category of categories; track category) {
+      <option [value]="category">{{ category }}</option>
+    }
+  </select>
 </div>
+
+@if (loading) {
+  <p class="status">Đang tải menu...</p>
+} @else if (filteredProducts.length === 0) {
+  <p class="status">Không có món khả dụng.</p>
+} @else {
+  <div class="grid">
+    @for (product of filteredProducts; track product.id) {
+      <mat-card>
+        @if (productImage(product); as imageUrl) {
+          <img mat-card-image [src]="imageUrl" [alt]="product.name" />
+        } @else {
+          <div class="no-image">{{ product.name.charAt(0) }}</div>
+        }
+
+        <mat-card-content>
+          <h3>{{ product.name }}</h3>
+          <p class="price">{{ formatVnd(product.price) }}</p>
+          <small>Còn {{ product.stock }}</small>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-raised-button color="accent" (click)="add(product)">
+            Thêm vào giỏ
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+}

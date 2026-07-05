@@ -1,0 +1,21 @@
+# Project Rules
+
+- Framework: .NET 8 ASP.NET Core Web API
+- Database: SQL Server + EF Core Code First
+- Architecture: Presentation / Application / Infrastructure / Domain
+- Language: C#
+- All methods must be async.
+- Repository only accesses the database.
+- Business logic belongs in Service.
+- Controllers should be thin.
+- Use DTOs for request/response.
+- Never expose Entity directly.
+- Use AutoMapper.
+- Use Fluent API for entity configuration.
+- Use BCrypt for password hashing.
+- Use JWT for authentication.
+- Return ApiResponse<T> for all APIs.
+- Add XML comments to public APIs.
+- Use pagination for list endpoints.
+- Validate input and return meaningful error messages.
+- Follow SOLID and Clean Code principles.

@@ -17,6 +17,9 @@ import {
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+
+import { Category } from '../../../interfaces/category';
 
 @Component({
   selector: 'app-category-dialog',
@@ -27,7 +30,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MatDialogModule,
     MatInputModule,
     MatButtonModule,
-    MatFormFieldModule
+    MatFormFieldModule,
+    MatSlideToggleModule
   ],
   templateUrl: './category-dialog.html',
   styleUrl: './category-dialog.scss'
@@ -39,22 +43,26 @@ export class CategoryDialog {
   constructor(
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<CategoryDialog>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: Category | null
   ) {
-
     this.form = this.fb.group({
-      id: [0],
       name: ['', Validators.required],
-      status: [true]
+      isActive: [true]
     });
 
     if (data) {
-      this.form.patchValue(data);
+      this.form.patchValue({
+        name: data.name,
+        isActive: data.isActive
+      });
     }
   }
 
-  save() {
-    if (this.form.invalid) return;
+  save(): void {
+    if (this.form.invalid) {
+      return;
+    }
+
     this.dialogRef.close(this.form.value);
   }
 }

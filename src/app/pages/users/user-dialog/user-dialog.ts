@@ -5,7 +5,9 @@ import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
-  Validators
+  Validators,
+  AbstractControl,
+  ValidationErrors
 } from '@angular/forms';
 
 import {
@@ -18,6 +20,22 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
+
+import {
+  ROLE_OPTIONS,
+  UserManagement
+} from '../../../interfaces/users';
+
+function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+  const password = control.get('password')?.value;
+  const confirmPassword = control.get('confirmPassword')?.value;
+
+  if (password !== confirmPassword) {
+    return { passwordMismatch: true };
+  }
+
+  return null;
+}
 
 @Component({
   selector: 'app-user-dialog',
@@ -37,31 +55,37 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export class UserDialog {
 
   form: FormGroup;
-
-  roles = ['Admin', 'Manager', 'Staff'];
+  roles = ROLE_OPTIONS;
+  isEdit = false;
 
   constructor(
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<UserDialog>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: UserManagement | null
   ) {
+    this.isEdit = !!data;
 
-    this.form = this.fb.group({
-      id: [0],
-      fullName: ['', Validators.required],
-      username: ['', Validators.required],
-      password: ['', Validators.required],
-      role: ['Staff', Validators.required],
-      status: [true]
-    });
-
-    if (data) {
-      this.form.patchValue(data);
+    if (this.isEdit) {
+      this.form = this.fb.group({
+        fullName: [data!.fullName, Validators.required],
+        username: [data!.username, Validators.required],
+        roleId: [data!.roleId, Validators.required]
+      });
+    } else {
+      this.form = this.fb.group({
+        fullName: ['', Validators.required],
+        username: ['', Validators.required],
+        password: ['', [Validators.required, Validators.minLength(6)]],
+        confirmPassword: ['', Validators.required]
+      }, { validators: passwordMatchValidator });
     }
   }
 
-  save() {
-    if (this.form.invalid) return;
+  save(): void {
+    if (this.form.invalid) {
+      return;
+    }
+
     this.dialogRef.close(this.form.value);
   }
 }

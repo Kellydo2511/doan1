@@ -1,7 +1,43 @@
 mat-card {
-  padding: 30px;
+  padding: 24px;
+}
+
+.empty {
+  color: #666;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notes {
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notes textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.total {
+  margin: 16px 0;
+  color: #2e7d32;
 }
 
 button {
-  margin: 10px;
+  margin-top: 8px;
 }

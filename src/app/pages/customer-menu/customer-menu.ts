@@ -1,20 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 import { Cart } from '../../services/cart';
+import { CustomerService } from '../../services/customer.service';
 import { Product } from '../../interfaces/product';
+import { formatVnd } from '../../utils/currency';
 
 @Component({
   selector: 'app-customer-menu',
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     RouterLink,
     MatCardModule,
     MatButtonModule,
@@ -26,67 +28,77 @@ import { Product } from '../../interfaces/product';
 export class CustomerMenu implements OnInit {
 
   table = 1;
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
+  categories: string[] = [];
+  selectedCategory = '';
+  search = '';
+  loading = false;
+
+  readonly formatVnd = formatVnd;
 
   constructor(
     private route: ActivatedRoute,
     public cartService: Cart,
+    private customerService: CustomerService,
     private snackBar: MatSnackBar
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      this.table = +params['table'] || 1;
+      const table = Number(params['table']) || this.cartService.getTable();
+      this.table = table;
+      this.cartService.setTable(table);
+    });
+
+    this.loadMenu();
+  }
+
+  loadMenu(): void {
+    this.loading = true;
+
+    this.customerService.getMenu().subscribe({
+      next: products => {
+        this.products = products;
+        this.categories = [...new Set(products.map(product => product.categoryName))].sort();
+        this.applyFilter();
+        this.loading = false;
+      },
+      error: err => {
+        this.loading = false;
+        this.snackBar.open(err.message, 'Đóng', { duration: 3000 });
+      }
     });
   }
 
-  // Dữ liệu demo (sau này thay bằng API)
-  products: Product[] = [
-    {
-      id: 1,
-      name: 'Cà phê sữa',
-      categoryId: 1,
-      categoryName: 'Cà phê',
-      price: 30000,
-      quantity: 100,
-      description: '',
-      image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93',
-      status: true
-    },
-    {
-      id: 2,
-      name: 'Trà đào',
-      categoryId: 2,
-      categoryName: 'Trà',
-      price: 40000,
-      quantity: 100,
-      description: '',
-      image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc',
-      status: true
-    },
-    {
-      id: 3,
-      name: 'Bạc xỉu',
-      categoryId: 1,
-      categoryName: 'Cà phê',
-      price: 35000,
-      quantity: 100,
-      description: '',
-      image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085',
-      status: true
-    }
-  ];
+  onSearchChange(): void {
+    this.applyFilter();
+  }
 
-  // ✔️ CHỈ GIỮ 1 HÀM ADD
-  add(product: Product) {
+  onCategoryChange(): void {
+    this.applyFilter();
+  }
 
+  add(product: Product): void {
     this.cartService.addToCart(product);
+    this.snackBar.open('Đã thêm vào giỏ', 'Đóng', { duration: 2000 });
+  }
 
-    this.snackBar.open(
-      'Đã thêm vào giỏ',
-      'Đóng',
-      {
-        duration: 2000
-      }
-    );
+  productImage(product: Product): string | null {
+    return product.imageUrl || null;
+  }
+
+  cartCount(): number {
+    return this.cartService.getCart().reduce((sum, item) => sum + item.quantity, 0);
+  }
+
+  private applyFilter(): void {
+    const keyword = this.search.trim().toLowerCase();
+
+    this.filteredProducts = this.products.filter(product => {
+      const matchesCategory = !this.selectedCategory || product.categoryName === this.selectedCategory;
+      const matchesSearch = !keyword || product.name.toLowerCase().includes(keyword);
+      return matchesCategory && matchesSearch;
+    });
   }
 }

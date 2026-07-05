@@ -1,49 +1,75 @@
-<div class="payment-details">
-    <h3>Bàn 01</h3>
+@if (shopService.currentOrder$ | async; as order) {
+  <div class="payment-details">
+    <h3>
+      @if (order.tableNumber) {
+        Bàn {{ order.tableNumber < 10 ? '0' + order.tableNumber : order.tableNumber }}
+      } @else {
+        Take away
+      }
+    </h3>
+
+    <div class="input-group">
+      <label>Mã đơn:</label>
+      <input type="text" [value]="order.orderCode" readonly />
+    </div>
+
     <div class="input-group">
       <label>Ngày:</label>
-      <input type="text" value="12/12/2023" readonly>
+      <input type="text" [value]="formatDateTime(order.createdAt)" readonly />
     </div>
-    <div class="input-group">
-      <label>Giờ vào:</label>
-      <input type="text" value="14:24" readonly>
-    </div>
-    <div class="input-group">
-      <label>Giờ ra:</label>
-      <input type="text" value="15:30" readonly>
-    </div>
+
     <div class="input-group">
       <label>Thu ngân:</label>
-      <input type="text" value="N.V.A" readonly>
+      <input type="text" [value]="cashierName()" readonly />
     </div>
+
+    @if (order.notes) {
+      <div class="input-group">
+        <label>Ghi chú:</label>
+        <input type="text" [value]="order.notes" readonly />
+      </div>
+    }
+
     <div class="table-container">
       <table>
         <tr>
           <th>Mặt hàng</th>
-          <th>Số lượng</th>
+          <th>SL</th>
           <th>Giá</th>
           <th>Thành tiền</th>
         </tr>
-        <tr>
-          <td>Row 1</td>
-          <td>123</td>
-          <td>456</td>
-          <td>456</td>
-        </tr>
-        <tr>
-          <td>Row 2</td>
-          <td>123</td>
-          <td>456</td>
-          <td>456</td>
-        </tr>
+        @for (item of order.items; track item.id) {
+          <tr>
+            <td>{{ item.productName }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ formatVnd(item.unitPrice) }}</td>
+            <td>{{ formatVnd(item.subTotal) }}</td>
+          </tr>
+        }
       </table>
     </div>
+
     <div class="total">
-      <div class="price">341.000 VND</div>
+      <div class="price">{{ formatVnd(order.totalAmount) }}</div>
       <p>Tổng tiền</p>
     </div>
-    <div class="btn-group">
-      <button>Thanh toán</button>
-      <button class="cancel">Thanh toán & in hóa đơn</button>
-    </div>
-</div>
+
+    @if (order.status === 'Pending') {
+      <div class="btn-group">
+        <button type="button" [disabled]="paying" (click)="pay(order, 'Cash')">
+          {{ paying ? 'Đang xử lý...' : 'Thanh toán tiền mặt' }}
+        </button>
+        <button type="button" class="secondary" [disabled]="paying" (click)="pay(order, 'BankTransfer', true)">
+          Chuyển khoản & in
+        </button>
+      </div>
+    } @else {
+      <p class="paid-label">Đơn đã {{ order.status === 'Paid' ? 'thanh toán' : order.status }}</p>
+    }
+  </div>
+} @else {
+  <div class="payment-details empty">
+    <h3>Hóa đơn</h3>
+    <p>Tạo đơn để hiển thị hóa đơn và thanh toán.</p>
+  </div>
+}

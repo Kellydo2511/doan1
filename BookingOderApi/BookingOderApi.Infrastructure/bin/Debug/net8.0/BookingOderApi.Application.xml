@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BookingOderApi.Application</name>
+    </assembly>
+    <members>
+        <member name="T:BookingOderApi.Application.Common.ApiResponse`1">
+            <summary>
+            Standard API response wrapper.
+            </summary>
+            <typeparam name="T">Payload type.</typeparam>
+        </member>
+        <member name="P:BookingOderApi.Application.Common.ApiResponse`1.Success">
+            <summary>Indicates whether the request succeeded.</summary>
+        </member>
+        <member name="P:BookingOderApi.Application.Common.ApiResponse`1.Message">
+            <summary>Human-readable message.</summary>
+        </member>
+        <member name="P:BookingOderApi.Application.Common.ApiResponse`1.Data">
+            <summary>Response payload.</summary>
+        </member>
+        <member name="M:BookingOderApi.Application.Common.ApiResponse`1.Ok(`0,System.String)">
+            <summary>Creates a successful response.</summary>
+        </member>
+        <member name="M:BookingOderApi.Application.Common.ApiResponse`1.Fail(System.String)">
+            <summary>Creates a failed response.</summary>
+        </member>
+        <member name="T:BookingOderApi.Application.Common.ApiResponse">
+            <summary>Standard API response without typed payload.</summary>
+        </member>
+        <member name="M:BookingOderApi.Application.Common.ApiResponse.Ok(System.String)">
+            <summary>Creates a successful response.</summary>
+        </member>
+        <member name="M:BookingOderApi.Application.Common.ApiResponse.Fail(System.String)">
+            <summary>Creates a failed response.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,59 +1,113 @@
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { Observable, tap } from 'rxjs';
+
+import { ApiService } from './api.service';
+import {
+  AuthResponse,
+  AuthUser,
+  ChangePasswordRequest,
+  LoginRequest
+} from '../interfaces/auth';
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
 
-  private TOKEN_KEY = 'token';
-  private ROLE_KEY = 'role';
+  private readonly TOKEN_KEY = 'token';
+  private readonly ROLE_KEY = 'role';
+  private readonly USER_KEY = 'user';
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private api: ApiService
+  ) {}
 
-  private isBrowser(): boolean {
-    return isPlatformBrowser(this.platformId);
+  login(username: string, password: string): Observable<AuthResponse> {
+    const payload: LoginRequest = { username, password };
+
+    return this.api.post<AuthResponse>('/api/auth/login', payload).pipe(
+      tap(response => this.saveSession(response))
+    );
   }
 
-  login(username: string, password: string): boolean {
-
-    if (!this.isBrowser()) return false;
-
-    if (username === 'admin' && password === '123') {
-      localStorage.setItem(this.TOKEN_KEY, 'fake-token');
-      localStorage.setItem(this.ROLE_KEY, 'Admin');
-      return true;
-    }
-
-    if (username === 'manager' && password === '123') {
-      localStorage.setItem(this.TOKEN_KEY, 'fake-token');
-      localStorage.setItem(this.ROLE_KEY, 'Manager');
-      return true;
-    }
-
-    if (username === 'staff' && password === '123') {
-      localStorage.setItem(this.TOKEN_KEY, 'fake-token');
-      localStorage.setItem(this.ROLE_KEY, 'Staff');
-      return true;
-    }
-
-    return false;
+  getMe(): Observable<AuthUser> {
+    return this.api.get<AuthUser>('/api/auth/me').pipe(
+      tap(user => this.saveUser(user))
+    );
   }
 
-  logout() {
-    if (!this.isBrowser()) return;
-    localStorage.clear();
+  changePassword(request: ChangePasswordRequest): Observable<null> {
+    return this.api.post<null>('/api/auth/change-password', request);
+  }
+
+  logout(): void {
+    if (!this.isBrowser()) {
+      return;
+    }
+
+    localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.ROLE_KEY);
+    localStorage.removeItem(this.USER_KEY);
   }
 
   getToken(): string | null {
-    if (!this.isBrowser()) return null;
+    if (!this.isBrowser()) {
+      return null;
+    }
+
     return localStorage.getItem(this.TOKEN_KEY);
   }
 
   getRole(): string {
-    if (!this.isBrowser()) return '';
+    if (!this.isBrowser()) {
+      return '';
+    }
+
     return localStorage.getItem(this.ROLE_KEY) || '';
+  }
+
+  getUser(): AuthUser | null {
+    if (!this.isBrowser()) {
+      return null;
+    }
+
+    const raw = localStorage.getItem(this.USER_KEY);
+
+    if (!raw) {
+      return null;
+    }
+
+    try {
+      return JSON.parse(raw) as AuthUser;
+    } catch {
+      return null;
+    }
   }
 
   isLoggedIn(): boolean {
     return !!this.getToken();
+  }
+
+  private saveSession(response: AuthResponse): void {
+    if (!this.isBrowser()) {
+      return;
+    }
+
+    localStorage.setItem(this.TOKEN_KEY, response.auth.token);
+    localStorage.setItem(this.ROLE_KEY, response.user.role);
+    this.saveUser(response.user);
+  }
+
+  private saveUser(user: AuthUser): void {
+    if (!this.isBrowser()) {
+      return;
+    }
+
+    localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+    localStorage.setItem(this.ROLE_KEY, user.role);
+  }
+
+  private isBrowser(): boolean {
+    return isPlatformBrowser(this.platformId);
   }
 }

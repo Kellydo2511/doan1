@@ -282,3 +282,33 @@
     padding: 0;
     margin: 0;
   }
+
+  .shop-layout {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+
+  .shop-layout td {
+    vertical-align: top;
+    padding: 8px;
+  }
+
+  .footer-actions {
+    text-align: center;
+    padding: 12px;
+  }
+
+  .footer-actions button {
+    margin: 0 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background: #4caf50;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .footer-actions button.logout {
+    background: #757575;
+  }

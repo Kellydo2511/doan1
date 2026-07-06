@@ -10,6 +10,8 @@ namespace BookingOderApi.Infrastructure;
 
 public static class DependencyInjection
 {
+    private static readonly ServerVersion MySqlServerVersion = ServerVersion.Parse("8.0.36-mysql");
+
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration)
@@ -18,7 +20,10 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(connectionString));
+            options.UseMySql(connectionString, MySqlServerVersion, mysqlOptions =>
+            {
+                mysqlOptions.EnableStringComparisonTranslations();
+            }));
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRoleRepository, RoleRepository>();

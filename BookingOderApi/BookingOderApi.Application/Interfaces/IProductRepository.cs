@@ -13,6 +13,7 @@ public interface IProductRepository
         string sortDirection,
         int page,
         int pageSize,
+        bool onlyAvailable = false,
         CancellationToken cancellationToken = default);
     Task<bool> HasOrderDetailsAsync(int productId, CancellationToken cancellationToken = default);
     Task<Product> AddAsync(Product product, CancellationToken cancellationToken = default);

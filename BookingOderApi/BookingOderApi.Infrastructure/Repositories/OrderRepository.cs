@@ -77,6 +77,17 @@ public class OrderRepository : IOrderRepository
         return (items, totalCount);
     }
 
+    public async Task<Order?> GetPendingByTableAsync(int tableNumber, CancellationToken cancellationToken = default)
+    {
+        return await _context.Orders
+            .Include(x => x.User)
+            .Include(x => x.OrderDetails)
+                .ThenInclude(x => x.Product)
+            .Where(x => x.TableNumber == tableNumber && x.Status == OrderStatus.Pending)
+            .OrderByDescending(x => x.CreatedAt)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
     public async Task<Order> CreateWithDetailsAsync(
         Order order,
         IReadOnlyList<OrderDetail> details,

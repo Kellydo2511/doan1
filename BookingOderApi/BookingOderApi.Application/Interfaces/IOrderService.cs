@@ -10,4 +10,5 @@ public interface IOrderService
     Task<OrderDto> GetByIdAsync(int id, int userId, string role, CancellationToken cancellationToken = default);
     Task<OrderDto> GetByOrderCodeAsync(string orderCode, CancellationToken cancellationToken = default);
     Task<PagedResultDto<OrderDto>> GetAllAsync(OrderQueryDto query, int userId, string role, CancellationToken cancellationToken = default);
+    Task<OrderDto?> GetPendingByTableAsync(int tableNumber, CancellationToken cancellationToken = default);
 }

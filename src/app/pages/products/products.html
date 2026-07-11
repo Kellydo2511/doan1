@@ -50,6 +50,8 @@
 
         @if (p.imageUrl) {
           <img [src]="p.imageUrl" alt="{{ p.name }}">
+        } @else if (p.hasImage) {
+          <mat-icon aria-hidden="true">image</mat-icon>
         }
 
       </td>

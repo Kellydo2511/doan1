@@ -27,7 +27,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .HasMaxLength(500);
 
         builder.Property(x => x.Image)
-            .HasMaxLength(500);
+            .HasColumnType("longtext");
 
         builder.Property(x => x.IsActive)
             .IsRequired()

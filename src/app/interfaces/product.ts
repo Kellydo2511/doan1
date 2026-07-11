@@ -7,6 +7,7 @@ export interface Product {
   stock: number;
   description?: string;
   imageUrl?: string;
+  hasImage?: boolean;
   isActive: boolean;
   createdAt?: string;
   updatedAt?: string;
@@ -39,4 +40,5 @@ export interface ProductQuery {
   sortDirection?: string;
   page?: number;
   pageSize?: number;
+  onlyAvailable?: boolean;
 }

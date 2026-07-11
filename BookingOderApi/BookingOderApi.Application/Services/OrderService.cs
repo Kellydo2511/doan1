@@ -90,6 +90,11 @@ public class OrderService : IOrderService
                 throw new ApiException($"Product '{product.Name}' is not available.", 400);
             }
 
+            if (!product.Category.IsActive)
+            {
+                throw new ApiException($"Product '{product.Name}' is not available because its category is inactive.", 400);
+            }
+
             if (product.Quantity < item.Quantity)
             {
                 throw new ApiException(
@@ -161,9 +166,7 @@ public class OrderService : IOrderService
             status = Enum.Parse<OrderStatus>(query.Status, true);
         }
 
-        int? filterUserId = role.Equals(AppRoles.Admin, StringComparison.OrdinalIgnoreCase)
-            ? null
-            : userId;
+        int? filterUserId = null;
 
         var (items, totalCount) = await _orderRepository.GetPagedAsync(
             query.Search,
@@ -187,9 +190,23 @@ public class OrderService : IOrderService
         };
     }
 
+    public async Task<OrderDto?> GetPendingByTableAsync(int tableNumber, CancellationToken cancellationToken = default)
+    {
+        if (tableNumber <= 0)
+        {
+            throw new ApiException("Table number must be greater than 0.", 400);
+        }
+
+        var order = await _orderRepository.GetPendingByTableAsync(tableNumber, cancellationToken);
+
+        return order is null ? null : _mapper.Map<OrderDto>(order);
+    }
+
     private static void EnsureCanAccessOrder(Order order, int userId, string role)
     {
-        if (role.Equals(AppRoles.Admin, StringComparison.OrdinalIgnoreCase))
+        if (role.Equals(AppRoles.Admin, StringComparison.OrdinalIgnoreCase)
+            || role.Equals(AppRoles.Staff, StringComparison.OrdinalIgnoreCase)
+            || role.Equals(AppRoles.Manager, StringComparison.OrdinalIgnoreCase))
         {
             return;
         }

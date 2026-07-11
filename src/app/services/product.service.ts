@@ -25,7 +25,8 @@ export class ProductService {
       sortBy: query.sortBy ?? 'name',
       sortDirection: query.sortDirection ?? 'asc',
       page: query.page ?? 1,
-      pageSize: query.pageSize ?? 10
+      pageSize: query.pageSize ?? 10,
+      onlyAvailable: query.onlyAvailable ? 'true' : undefined
     }));
   }
 

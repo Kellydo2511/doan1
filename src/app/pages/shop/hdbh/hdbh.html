@@ -18,10 +18,18 @@
         <th>SL</th>
         <th>Thành tiền</th>
       </tr>
-      @if (filteredCart(vm.cart).length === 0) {
+      @if (filteredCart(vm.cart).length === 0 && !vm.currentOrder) {
         <tr>
           <td colspan="3">Chưa có món trong giỏ</td>
         </tr>
+      } @else if (filteredCart(vm.cart).length === 0 && vm.currentOrder) {
+        @for (item of vm.currentOrder.items; track item.id) {
+          <tr>
+            <td>{{ item.productName }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ formatVnd(item.subTotal) }}</td>
+          </tr>
+        }
       } @else {
         @for (item of filteredCart(vm.cart); track item.productId) {
           <tr>
@@ -39,7 +47,7 @@
     </table>
 
     <div class="total">
-      <div class="price">{{ formatVnd(cartTotal(vm.cart)) }}</div>
+      <div class="price">{{ formatVnd(vm.currentOrder ? vm.currentOrder.totalAmount : cartTotal(vm.cart)) }}</div>
       <p>Tổng tiền</p>
     </div>
 
@@ -53,7 +61,7 @@
     </button>
 
     @if (vm.currentOrder) {
-      <p class="order-created">Đơn {{ vm.currentOrder.orderCode }} đã tạo — thanh toán bên phải.</p>
+      <p class="order-created">Đơn {{ vm.currentOrder.orderCode }} chờ thanh toán — xử lý bên phải.</p>
     }
   </div>
 }

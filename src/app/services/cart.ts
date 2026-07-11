@@ -10,6 +10,8 @@ export class Cart {
 
   private readonly TABLE_KEY = 'customer_table';
   private readonly ORDERS_KEY = 'customer_order_codes';
+  private readonly CART_PREFIX = 'customer_cart_';
+  private readonly NOTES_PREFIX = 'customer_notes_';
 
   private cart: CartItem[] = [];
   private tableNumber = 1;
@@ -20,11 +22,22 @@ export class Cart {
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     this.tableNumber = this.readTableFromStorage();
+    this.loadCartFromStorage();
+    this.loadNotesFromStorage();
   }
 
   setTable(tableNumber: number): void {
-    this.tableNumber = tableNumber > 0 ? tableNumber : 1;
+    const nextTable = tableNumber > 0 ? tableNumber : 1;
+
+    if (this.tableNumber !== nextTable) {
+      this.saveCartToStorage();
+      this.saveNotesToStorage();
+    }
+
+    this.tableNumber = nextTable;
     this.writeTableToStorage();
+    this.loadCartFromStorage();
+    this.loadNotesFromStorage();
   }
 
   getTable(): number {
@@ -33,6 +46,7 @@ export class Cart {
 
   setNotes(notes: string): void {
     this.notes = notes;
+    this.saveNotesToStorage();
   }
 
   getNotes(): string {
@@ -56,7 +70,7 @@ export class Cart {
       this.cart.push({ product, quantity: 1 });
     }
 
-    this.cartSubject.next([...this.cart]);
+    this.publishCart();
   }
 
   increase(productId: number): void {
@@ -67,7 +81,7 @@ export class Cart {
     }
 
     item.quantity++;
-    this.cartSubject.next([...this.cart]);
+    this.publishCart();
   }
 
   decrease(productId: number): void {
@@ -83,17 +97,17 @@ export class Cart {
       this.cart = this.cart.filter(x => x.product.id !== productId);
     }
 
-    this.cartSubject.next([...this.cart]);
+    this.publishCart();
   }
 
   removeItem(productId: number): void {
     this.cart = this.cart.filter(x => x.product.id !== productId);
-    this.cartSubject.next([...this.cart]);
+    this.publishCart();
   }
 
   clear(): void {
     this.cart = [];
-    this.cartSubject.next([]);
+    this.publishCart();
   }
 
   getTotal(): number {
@@ -139,6 +153,69 @@ export class Cart {
     } catch {
       return [];
     }
+  }
+
+  private publishCart(): void {
+    this.cartSubject.next([...this.cart]);
+    this.saveCartToStorage();
+  }
+
+  private cartStorageKey(): string {
+    return `${this.CART_PREFIX}${this.tableNumber}`;
+  }
+
+  private notesStorageKey(): string {
+    return `${this.NOTES_PREFIX}${this.tableNumber}`;
+  }
+
+  private loadCartFromStorage(): void {
+    if (!this.isBrowser()) {
+      this.cart = [];
+      this.cartSubject.next([]);
+      return;
+    }
+
+    const raw = localStorage.getItem(this.cartStorageKey());
+
+    if (!raw) {
+      this.cart = [];
+      this.cartSubject.next([]);
+      return;
+    }
+
+    try {
+      const parsed = JSON.parse(raw) as CartItem[];
+      this.cart = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      this.cart = [];
+    }
+
+    this.cartSubject.next([...this.cart]);
+  }
+
+  private saveCartToStorage(): void {
+    if (!this.isBrowser()) {
+      return;
+    }
+
+    localStorage.setItem(this.cartStorageKey(), JSON.stringify(this.cart));
+  }
+
+  private loadNotesFromStorage(): void {
+    if (!this.isBrowser()) {
+      this.notes = '';
+      return;
+    }
+
+    this.notes = localStorage.getItem(this.notesStorageKey()) ?? '';
+  }
+
+  private saveNotesToStorage(): void {
+    if (!this.isBrowser()) {
+      return;
+    }
+
+    localStorage.setItem(this.notesStorageKey(), this.notes);
   }
 
   private readTableFromStorage(): number {

@@ -14,6 +14,7 @@ public interface IOrderRepository
         int page,
         int pageSize,
         CancellationToken cancellationToken = default);
+    Task<Order?> GetPendingByTableAsync(int tableNumber, CancellationToken cancellationToken = default);
     Task<Order> CreateWithDetailsAsync(
         Order order,
         IReadOnlyList<OrderDetail> details,

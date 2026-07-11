@@ -153,6 +153,13 @@ export class Products implements OnInit, AfterViewInit {
   }
 
   edit(product: Product): void {
+    this.productService.getById(product.id).subscribe({
+      next: fullProduct => this.openEditDialog(fullProduct),
+      error: err => this.showError(err.message)
+    });
+  }
+
+  private openEditDialog(product: Product): void {
     const dialogRef = this.dialog.open(ProductDialog, {
       width: '600px',
       data: product

@@ -96,7 +96,9 @@ public class PaymentService : IPaymentService
 
     private static void EnsureCanAccessOrder(Order order, int userId, string role)
     {
-        if (role.Equals(AppRoles.Admin, StringComparison.OrdinalIgnoreCase))
+        if (role.Equals(AppRoles.Admin, StringComparison.OrdinalIgnoreCase)
+            || role.Equals(AppRoles.Staff, StringComparison.OrdinalIgnoreCase)
+            || role.Equals(AppRoles.Manager, StringComparison.OrdinalIgnoreCase))
         {
             return;
         }

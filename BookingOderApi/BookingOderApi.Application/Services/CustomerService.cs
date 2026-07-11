@@ -25,12 +25,11 @@ public class CustomerService : ICustomerService
             Page = 1,
             PageSize = 100,
             SortBy = "name",
-            SortDirection = "asc"
+            SortDirection = "asc",
+            OnlyAvailable = true
         }, cancellationToken);
 
-        return result.Items
-            .Where(product => product.IsActive && product.Stock > 0)
-            .ToList();
+        return result.Items.ToList();
     }
 
     public Task<OrderDto> PlaceOrderAsync(CreateCustomerOrderRequestDto request, CancellationToken cancellationToken = default)

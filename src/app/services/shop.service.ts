@@ -12,6 +12,8 @@ export interface PosCartItem {
   stock: number;
 }
 
+type CartKey = string;
+
 @Injectable({ providedIn: 'root' })
 export class ShopService {
 
@@ -22,6 +24,10 @@ export class ShopService {
   private readonly cartSubject = new BehaviorSubject<PosCartItem[]>([]);
   private readonly notesSubject = new BehaviorSubject<string>('');
   private readonly currentOrderSubject = new BehaviorSubject<Order | null>(null);
+
+  private readonly carts = new Map<CartKey, PosCartItem[]>();
+  private readonly notesMap = new Map<CartKey, string>();
+  private readonly ordersMap = new Map<CartKey, Order | null>();
 
   readonly isTakeAway$ = this.isTakeAwaySubject.asObservable();
   readonly selectedTable$ = this.selectedTableSubject.asObservable();
@@ -55,16 +61,18 @@ export class ShopService {
 
   selectTakeAway(): void {
     this.isTakeAwaySubject.next(true);
-    this.currentOrderSubject.next(null);
+    this.syncActiveState();
   }
 
   selectTable(tableNumber: number): void {
     this.isTakeAwaySubject.next(false);
     this.selectedTableSubject.next(tableNumber);
-    this.currentOrderSubject.next(null);
+    this.syncActiveState();
   }
 
   setNotes(notes: string): void {
+    const key = this.cartKey();
+    this.notesMap.set(key, notes);
     this.notesSubject.next(notes);
   }
 
@@ -73,7 +81,7 @@ export class ShopService {
       return;
     }
 
-    const cart = [...this.cartSubject.value];
+    const cart = [...this.getActiveCart()];
     const existing = cart.find(item => item.productId === product.id);
 
     if (existing) {
@@ -92,15 +100,14 @@ export class ShopService {
       });
     }
 
-    this.cartSubject.next(cart);
-    this.currentOrderSubject.next(null);
+    this.setActiveCart(cart);
+    this.clearActiveOrder();
   }
 
   removeFromCart(productId: number): void {
-    this.cartSubject.next(
-      this.cartSubject.value.filter(item => item.productId !== productId)
-    );
-    this.currentOrderSubject.next(null);
+    const cart = this.getActiveCart().filter(item => item.productId !== productId);
+    this.setActiveCart(cart);
+    this.clearActiveOrder();
   }
 
   updateQuantity(productId: number, quantity: number): void {
@@ -109,7 +116,7 @@ export class ShopService {
       return;
     }
 
-    const cart = this.cartSubject.value.map(item => {
+    const cart = this.getActiveCart().map(item => {
       if (item.productId !== productId) {
         return item;
       }
@@ -120,8 +127,8 @@ export class ShopService {
       };
     });
 
-    this.cartSubject.next(cart);
-    this.currentOrderSubject.next(null);
+    this.setActiveCart(cart);
+    this.clearActiveOrder();
   }
 
   getCartTotal(): number {
@@ -132,21 +139,60 @@ export class ShopService {
   }
 
   clearCart(): void {
-    this.cartSubject.next([]);
+    this.setActiveCart([]);
   }
 
   setCurrentOrder(order: Order | null): void {
+    const key = this.cartKey();
+    this.ordersMap.set(key, order);
     this.currentOrderSubject.next(order);
   }
 
   resetAfterPayment(): void {
-    this.clearCart();
-    this.notesSubject.next('');
-    this.currentOrderSubject.next(null);
+    const key = this.cartKey();
+    this.carts.set(key, []);
+    this.notesMap.set(key, '');
+    this.ordersMap.set(key, null);
+    this.syncActiveState();
   }
 
   canModifyCart(): boolean {
     const order = this.currentOrderSubject.value;
     return !order || order.status === 'Pending';
+  }
+
+  private cartKey(): CartKey {
+    return this.isTakeAwaySubject.value
+      ? 'takeaway'
+      : `table-${this.selectedTableSubject.value}`;
+  }
+
+  private getActiveCart(): PosCartItem[] {
+    const key = this.cartKey();
+
+    if (!this.carts.has(key)) {
+      this.carts.set(key, []);
+    }
+
+    return this.carts.get(key)!;
+  }
+
+  private setActiveCart(cart: PosCartItem[]): void {
+    const key = this.cartKey();
+    this.carts.set(key, cart);
+    this.cartSubject.next([...cart]);
+  }
+
+  private clearActiveOrder(): void {
+    const key = this.cartKey();
+    this.ordersMap.set(key, null);
+    this.currentOrderSubject.next(null);
+  }
+
+  private syncActiveState(): void {
+    const key = this.cartKey();
+    this.cartSubject.next([...(this.carts.get(key) ?? [])]);
+    this.notesSubject.next(this.notesMap.get(key) ?? '');
+    this.currentOrderSubject.next(this.ordersMap.get(key) ?? null);
   }
 }

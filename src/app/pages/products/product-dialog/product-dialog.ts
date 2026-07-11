@@ -19,6 +19,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import {
+  MatSnackBar,
+  MatSnackBarModule
+} from '@angular/material/snack-bar';
 
 import { CategoryService } from '../../../services/category.service';
 import { Category } from '../../../interfaces/category';
@@ -35,12 +39,15 @@ import { Product } from '../../../interfaces/product';
     MatButtonModule,
     MatSelectModule,
     MatFormFieldModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    MatSnackBarModule
   ],
   templateUrl: './product-dialog.html',
   styleUrl: './product-dialog.scss'
 })
 export class ProductDialog implements OnInit {
+
+  private static readonly MaxImageSizeBytes = 1 * 1024 * 1024;
 
   form: FormGroup;
   previewImage = '';
@@ -49,6 +56,7 @@ export class ProductDialog implements OnInit {
   constructor(
     private fb: FormBuilder,
     private categoryService: CategoryService,
+    private snackBar: MatSnackBar,
     private dialogRef: MatDialogRef<ProductDialog>,
     @Inject(MAT_DIALOG_DATA) public data: Product | null
   ) {
@@ -81,6 +89,9 @@ export class ProductDialog implements OnInit {
     this.categoryService.getAll({ page: 1, pageSize: 100 }).subscribe({
       next: result => {
         this.categories = result.items.filter(c => c.isActive);
+      },
+      error: () => {
+        this.snackBar.open('Không thể tải danh mục. Kiểm tra API đang chạy.', 'Đóng', { duration: 3000 });
       }
     });
   }
@@ -92,6 +103,14 @@ export class ProductDialog implements OnInit {
       return;
     }
 
+    const file = input.files[0];
+
+    if (file.size > ProductDialog.MaxImageSizeBytes) {
+      this.snackBar.open('Ảnh không được vượt quá 1MB', 'Đóng', { duration: 3000 });
+      input.value = '';
+      return;
+    }
+
     const reader = new FileReader();
 
     reader.onload = () => {
@@ -99,7 +118,7 @@ export class ProductDialog implements OnInit {
       this.form.patchValue({ imageUrl: this.previewImage });
     };
 
-    reader.readAsDataURL(input.files[0]);
+    reader.readAsDataURL(file);
   }
 
   save(): void {

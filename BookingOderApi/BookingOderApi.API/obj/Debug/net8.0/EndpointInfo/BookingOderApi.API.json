@@ -2022,6 +2022,154 @@
         ]
       }
     },
+    "/api/Orders/pending/table/{tableNumber}": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Gets the latest pending order for a table (e.g. customer QR order awaiting payment).",
+        "parameters": [
+          {
+            "name": "tableNumber",
+            "in": "path",
+            "description": "Table number.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDtoApiResponse"
+                },
+                "example": {
+                  "success": true,
+                  "message": "Order created successfully.",
+                  "data": {
+                    "id": 1,
+                    "orderCode": "ORD202601010930120001",
+                    "tableNumber": 1,
+                    "userId": 2,
+                    "userFullName": "Staff User",
+                    "totalAmount": 90000,
+                    "status": "Pending",
+                    "notes": "Ít đường",
+                    "createdAt": "2026-01-01T00:00:00Z",
+                    "updatedAt": null,
+                    "items": [
+                      {
+                        "id": 1,
+                        "productId": 1,
+                        "productName": "Cà phê sữa",
+                        "quantity": 2,
+                        "unitPrice": 30000,
+                        "subTotal": 60000
+                      }
+                    ]
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation failed or invalid business rule",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Validation failed or invalid request.",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Missing or invalid JWT token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized. Invalid credentials or token.",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Insufficient role or permission",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Forbidden. You do not have permission.",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/Orders/{id}": {
       "get": {
         "tags": [
@@ -2687,6 +2835,13 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "OnlyAvailable",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -2713,6 +2868,7 @@
                         "price": 30000,
                         "description": "Cà phê sữa truyền thống",
                         "imageUrl": "https://example.com/coffee.jpg",
+                        "hasImage": false,
                         "stock": 100,
                         "categoryId": 1,
                         "categoryName": "Cà phê",
@@ -2889,6 +3045,7 @@
                     "price": 30000,
                     "description": "Cà phê sữa truyền thống",
                     "imageUrl": "https://example.com/coffee.jpg",
+                    "hasImage": false,
                     "stock": 100,
                     "categoryId": 1,
                     "categoryName": "Cà phê",
@@ -3053,6 +3210,7 @@
                     "price": 30000,
                     "description": "Cà phê sữa truyền thống",
                     "imageUrl": "https://example.com/coffee.jpg",
+                    "hasImage": false,
                     "stock": 100,
                     "categoryId": 1,
                     "categoryName": "Cà phê",
@@ -3210,6 +3368,7 @@
                     "price": 30000,
                     "description": "Cà phê sữa truyền thống",
                     "imageUrl": "https://example.com/coffee.jpg",
+                    "hasImage": false,
                     "stock": 100,
                     "categoryId": 1,
                     "categoryName": "Cà phê",
@@ -4983,6 +5142,9 @@
           "imageUrl": {
             "type": "string",
             "nullable": true
+          },
+          "hasImage": {
+            "type": "boolean"
           },
           "stock": {
             "type": "integer",

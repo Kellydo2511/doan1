@@ -116,20 +116,44 @@ public class ProductService : IProductService
             query.SortDirection,
             query.Page,
             query.PageSize,
+            query.OnlyAvailable,
             cancellationToken);
 
         var totalPages = totalCount == 0
             ? 0
             : (int)Math.Ceiling(totalCount / (double)query.PageSize);
 
+        var mappedItems = _mapper.Map<IReadOnlyList<ProductDto>>(items);
+
+        foreach (var product in mappedItems)
+        {
+            SanitizeProductForList(product);
+        }
+
         return new PagedResultDto<ProductDto>
         {
-            Items = _mapper.Map<IReadOnlyList<ProductDto>>(items),
+            Items = mappedItems,
             Page = query.Page,
             PageSize = query.PageSize,
             TotalCount = totalCount,
             TotalPages = totalPages
         };
+    }
+
+    private static void SanitizeProductForList(ProductDto product)
+    {
+        if (string.IsNullOrWhiteSpace(product.ImageUrl))
+        {
+            product.HasImage = false;
+            return;
+        }
+
+        product.HasImage = true;
+
+        if (product.ImageUrl.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase))
+        {
+            product.ImageUrl = null;
+        }
     }
 
     private async Task EnsureCategoryExistsAsync(int categoryId, CancellationToken cancellationToken)

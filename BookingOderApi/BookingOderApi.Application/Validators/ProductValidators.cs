@@ -26,8 +26,23 @@ public class CreateProductRequestValidator : AbstractValidator<CreateProductRequ
             .When(x => !string.IsNullOrWhiteSpace(x.Description));
 
         RuleFor(x => x.ImageUrl)
-            .MaximumLength(500).WithMessage("Image URL must not exceed 500 characters.")
+            .MaximumLength(ProductImageLimits.MaxLength)
+            .WithMessage($"Image must not exceed {ProductImageLimits.MaxLength} characters.")
+            .Must(IsValidImageValue)
+            .WithMessage("Image must be a valid URL or base64 data URI (data:image/...).")
             .When(x => !string.IsNullOrWhiteSpace(x.ImageUrl));
+    }
+
+    internal static bool IsValidImageValue(string? imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl))
+        {
+            return true;
+        }
+
+        return imageUrl.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase)
+               || imageUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+               || imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
     }
 }
 
@@ -53,7 +68,10 @@ public class UpdateProductRequestValidator : AbstractValidator<UpdateProductRequ
             .When(x => !string.IsNullOrWhiteSpace(x.Description));
 
         RuleFor(x => x.ImageUrl)
-            .MaximumLength(500).WithMessage("Image URL must not exceed 500 characters.")
+            .MaximumLength(ProductImageLimits.MaxLength)
+            .WithMessage($"Image must not exceed {ProductImageLimits.MaxLength} characters.")
+            .Must(CreateProductRequestValidator.IsValidImageValue)
+            .WithMessage("Image must be a valid URL or base64 data URI (data:image/...).")
             .When(x => !string.IsNullOrWhiteSpace(x.ImageUrl));
     }
 }

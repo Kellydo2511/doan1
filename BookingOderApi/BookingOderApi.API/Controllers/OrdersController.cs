@@ -67,6 +67,25 @@ public class OrdersController : ControllerBase
     }
 
     /// <summary>
+    /// Gets the latest pending order for a table (e.g. customer QR order awaiting payment).
+    /// </summary>
+    /// <param name="tableNumber">Table number.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Pending order if found.</returns>
+    [HttpGet("pending/table/{tableNumber:int}")]
+    [ProducesResponseType(typeof(ApiResponse<OrderDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<ApiResponse<OrderDto?>>> GetPendingByTable(
+        int tableNumber,
+        CancellationToken cancellationToken)
+    {
+        var result = await _orderService.GetPendingByTableAsync(tableNumber, cancellationToken);
+        return Ok(ApiResponse<OrderDto?>.Ok(result));
+    }
+
+    /// <summary>
     /// Gets order details by id.
     /// </summary>
     /// <param name="id">Order id.</param>

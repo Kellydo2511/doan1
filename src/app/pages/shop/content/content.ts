@@ -43,10 +43,11 @@ export class ContentComponent implements OnInit {
       page: 1,
       pageSize: 100,
       sortBy: 'name',
-      sortDirection: 'asc'
+      sortDirection: 'asc',
+      onlyAvailable: true
     }).subscribe({
       next: result => {
-        this.products = result.items.filter(product => product.isActive && product.stock > 0);
+        this.products = result.items;
         this.categories = [...new Set(this.products.map(product => product.categoryName))].sort();
         this.applyFilter();
         this.loading = false;

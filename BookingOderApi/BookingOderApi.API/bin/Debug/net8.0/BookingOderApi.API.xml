@@ -159,6 +159,14 @@
             <param name="cancellationToken">Cancellation token.</param>
             <returns>Paginated order list.</returns>
         </member>
+        <member name="M:BookingOderApi.API.Controllers.OrdersController.GetPendingByTable(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets the latest pending order for a table (e.g. customer QR order awaiting payment).
+            </summary>
+            <param name="tableNumber">Table number.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Pending order if found.</returns>
+        </member>
         <member name="M:BookingOderApi.API.Controllers.OrdersController.GetById(System.Int32,System.Threading.CancellationToken)">
             <summary>
             Gets order details by id.

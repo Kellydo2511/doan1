@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using BookingOderApi.Application.Common;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookingOderApi.API.Middleware;
 
@@ -47,6 +48,11 @@ public class GlobalExceptionMiddleware
                 statusCode = HttpStatusCode.NotFound;
                 message = exception.Message;
                 break;
+            case DbUpdateException dbUpdateException:
+                statusCode = HttpStatusCode.BadRequest;
+                message = GetDbUpdateMessage(dbUpdateException);
+                _logger.LogWarning(dbUpdateException, "Database update failed.");
+                break;
             default:
                 _logger.LogError(exception, "Unhandled exception occurred.");
                 break;
@@ -63,5 +69,18 @@ public class GlobalExceptionMiddleware
         });
 
         await context.Response.WriteAsync(json);
+    }
+
+    private static string GetDbUpdateMessage(DbUpdateException exception)
+    {
+        var innerMessage = exception.InnerException?.Message ?? exception.Message;
+
+        if (innerMessage.Contains("Data too long", StringComparison.OrdinalIgnoreCase)
+            || innerMessage.Contains("too large", StringComparison.OrdinalIgnoreCase))
+        {
+            return "One or more fields exceed the allowed length. Please reduce the image size or shorten the input.";
+        }
+
+        return "Unable to save changes. Please verify the submitted data.";
     }
 }

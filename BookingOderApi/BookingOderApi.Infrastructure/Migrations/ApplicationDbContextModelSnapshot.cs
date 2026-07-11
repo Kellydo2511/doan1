@@ -1026,8 +1026,7 @@ namespace BookingOderApi.Infrastructure.Migrations
                         .HasColumnType("varchar(500)");
 
                     b.Property<string>("Image")
-                        .HasMaxLength(500)
-                        .HasColumnType("varchar(500)");
+                        .HasColumnType("longtext");
 
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
@@ -1517,7 +1516,7 @@ namespace BookingOderApi.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             FullName = "Admin User",
                             IsActive = true,
-                            PasswordHash = "$2a$11$D.3ZjeJwLFozQyfpbLdKHuO87UCZPRRqk86vOx0vckGTr3SpMYTO.",
+                            PasswordHash = "$2a$11$VwMM.EsmBBV.Yfn2w18qXexJPMP1xnaZ2MvA33jWjM2TQM9PtwiS6",
                             RoleId = 1,
                             Username = "admin"
                         },
@@ -1527,7 +1526,7 @@ namespace BookingOderApi.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             FullName = "Nguyễn Văn Staff",
                             IsActive = true,
-                            PasswordHash = "$2a$11$D.3ZjeJwLFozQyfpbLdKHuO87UCZPRRqk86vOx0vckGTr3SpMYTO.",
+                            PasswordHash = "$2a$11$VwMM.EsmBBV.Yfn2w18qXexJPMP1xnaZ2MvA33jWjM2TQM9PtwiS6",
                             RoleId = 2,
                             Username = "staff"
                         },
@@ -1537,7 +1536,7 @@ namespace BookingOderApi.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             FullName = "Trần Thị Lan",
                             IsActive = true,
-                            PasswordHash = "$2a$11$D.3ZjeJwLFozQyfpbLdKHuO87UCZPRRqk86vOx0vckGTr3SpMYTO.",
+                            PasswordHash = "$2a$11$VwMM.EsmBBV.Yfn2w18qXexJPMP1xnaZ2MvA33jWjM2TQM9PtwiS6",
                             RoleId = 2,
                             Username = "staff2"
                         },
@@ -1547,7 +1546,7 @@ namespace BookingOderApi.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             FullName = "Lê Minh Tuấn",
                             IsActive = true,
-                            PasswordHash = "$2a$11$D.3ZjeJwLFozQyfpbLdKHuO87UCZPRRqk86vOx0vckGTr3SpMYTO.",
+                            PasswordHash = "$2a$11$VwMM.EsmBBV.Yfn2w18qXexJPMP1xnaZ2MvA33jWjM2TQM9PtwiS6",
                             RoleId = 2,
                             Username = "staff3"
                         });

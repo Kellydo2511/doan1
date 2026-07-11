@@ -3,11 +3,15 @@
   "WorkspaceRootPath": "F:\\myProgram\\doan1\\BookingOderApi\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{92AD4C6A-D111-40DC-B66B-CFC0BB4E26B0}|BookingOderApi.Infrastructure\\BookingOderApi.Infrastructure.csproj|f:\\myprogram\\doan1\\bookingoderapi\\bookingoderapi.infrastructure\\repositories\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{92AD4C6A-D111-40DC-B66B-CFC0BB4E26B0}|BookingOderApi.Infrastructure\\BookingOderApi.Infrastructure.csproj|solutionrelative:bookingoderapi.infrastructure\\repositories\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B7547DDA-7FD9-4C84-814C-51DFB75ED44E}|BookingOderApi.API\\BookingOderApi.API.csproj|f:\\myprogram\\doan1\\bookingoderapi\\bookingoderapi.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{B7547DDA-7FD9-4C84-814C-51DFB75ED44E}|BookingOderApi.API\\BookingOderApi.API.csproj|solutionrelative:bookingoderapi.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,13 +30,25 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "CategoryRepository.cs",
+              "DocumentMoniker": "F:\\myProgram\\doan1\\BookingOderApi\\BookingOderApi.Infrastructure\\Repositories\\CategoryRepository.cs",
+              "RelativeDocumentMoniker": "BookingOderApi.Infrastructure\\Repositories\\CategoryRepository.cs",
+              "ToolTip": "F:\\myProgram\\doan1\\BookingOderApi\\BookingOderApi.Infrastructure\\Repositories\\CategoryRepository.cs",
+              "RelativeToolTip": "BookingOderApi.Infrastructure\\Repositories\\CategoryRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-06T15:44:11.731Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Microsoft.Common.CurrentVersion.targets",
               "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
               "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
               "ViewState": "AgIAAK4TAAAAAAAAAAAMwNITAABPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
-              "WhenOpened": "2026-07-04T13:24:37.449Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-04T13:24:37.449Z"
             },
             {
               "$type": "Document",
@@ -42,7 +58,7 @@
               "RelativeDocumentMoniker": "BookingOderApi.API\\appsettings.json",
               "ToolTip": "F:\\myProgram\\doan1\\BookingOderApi\\BookingOderApi.API\\appsettings.json",
               "RelativeToolTip": "BookingOderApi.API\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-07-04T12:17:47.618Z"
             }

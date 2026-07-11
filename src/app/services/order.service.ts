@@ -34,6 +34,10 @@ export class OrderService {
     return this.api.get<Order>(`${this.path}/${id}`);
   }
 
+  getPendingByTable(tableNumber: number): Observable<Order | null> {
+    return this.api.get<Order | null>(`${this.path}/pending/table/${tableNumber}`);
+  }
+
   private toParams(values: Record<string, string | number | undefined>): HttpParams {
     let params = new HttpParams();
 

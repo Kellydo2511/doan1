@@ -27,6 +27,7 @@ public class ProductRepository : IProductRepository
         var idList = ids.Distinct().ToList();
 
         return await _context.Products
+            .Include(x => x.Category)
             .Where(x => idList.Contains(x.Id))
             .ToListAsync(cancellationToken);
     }
@@ -38,11 +39,19 @@ public class ProductRepository : IProductRepository
         string sortDirection,
         int page,
         int pageSize,
+        bool onlyAvailable = false,
         CancellationToken cancellationToken = default)
     {
         var query = _context.Products
             .Include(x => x.Category)
             .AsQueryable();
+
+        if (onlyAvailable)
+        {
+            query = query.Where(x => x.IsActive
+                                     && x.Quantity > 0
+                                     && x.Category.IsActive);
+        }
 
         if (!string.IsNullOrWhiteSpace(search))
         {
